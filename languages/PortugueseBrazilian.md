@@ -64,15 +64,20 @@ present in the language's gender word lists — decompile-verified against
 **14** lines and `Male.txt` with just **9**, all livestock and nobility terms
 (amazona, baronesa, cabra, condessa, duquesa, égua, galinha, ovelha, bode
 íbex, carneiro, garanhão, touro, …) — not a single common noun. Larger files
-like `Singular.txt`/`Plural.txt`/`new_words.txt` exist but are never read for
-gender (`Plural.txt` is read by `Pluralize`: `LanguageWorker_Portuguese`
-overrides only the article helpers, so the base `Pluralize` runs, a `plural`
-table lookup and otherwise the word *unchanged*; a mod ships its own
+like `Singular.txt`/`Plural.txt`/`new_words.txt` sit beside them in
+`WordInfo/Gender/` and are never read at all: `Gender/Plural.txt` is a bare
+word list (`antigos`, `colonos`), not the `WordInfo/plural.txt` lookup table,
+and Core and Biotech pt-BR ship no plural table (tar-checked 2026-11-22,
+which corrects an earlier note that `Plural.txt` feeds `Pluralize`).
+`LanguageWorker_Portuguese` overrides only the article helpers, so the base
+`Pluralize` runs, a `plural` table lookup and otherwise the word *unchanged*:
+a counted `componente` prints "5 componente" unless the mod ships
+`componente;componentes`, and a mod ships its own
 `WordInfo/plural.txt` line for a coined noun in a `{X_plural}` slot, see
 `lessons.md`, 2026-10-11; a multi-word `def.label` handed to `Pluralize` or
 `{X_labelPlural}` comes back as the singular, decompile-verified 2026-10-18
 on 1.7.4981, so phrase the string around the singular label, "nenhum
-exemplar ... de {0}"). `ResolveGender`'s `defaultGender` is **Male**, so
+exemplar ... de {0}". `ResolveGender`'s `defaultGender` is **Male**, so
 `{0_gender ? … : …}` and `{0_definite}` against essentially any
 mod-injected noun (arma, bancada, espada, assentamento, caravana, …) is a
 silent coin flip, not a resolved value. The same default applies to a `Def`
@@ -237,7 +242,25 @@ mod-coined, and several are independently corroborated by more than one repo.
 | Work tab / trait (the noun, in prose) | aba de Trabalho / traço | característica | Core `Work.label` "Trabalho", `WorkTab.helpText`; Keyed `Traits` "Traços" |
 | downed / pain shock / casting time | abatido / em choque / Tempo de invocação | | Core `Downed.label`, Keyed `PainShock`, `AbilityCastingTime` |
 | Mote (a mote def's inherited label) | Partícula | | Core `Mote_*.label`, every one |
-| `{PAWN_objective}` | dele / dela, so only after a `de` frame (`no corpo {PAWN_objective}`, `gostarem [PAWN_objective]`) | `sobre {PAWN_objective}` | Core Keyed Grammar `ProhimObj` "dele", `ProherObj` "dela"; Core `Beauty.degreeDatas.pretty.description`. Core's trait descriptions hedge participles with a literal `(a)` and never use `PAWN_gender` |
+| `{PAWN_objective}` | dele / dela, so only after a `de` frame (`no corpo {PAWN_objective}`, `gostarem [PAWN_objective]`) | `sobre {PAWN_objective}` | Core Keyed Grammar `ProhimObj` "dele", `ProherObj` "dela"; Core `Beauty.degreeDatas.pretty.description`. Core's trait descriptions hedge participles with a literal `(a)` and never use `PAWN_gender`. `ProitObj` is `ele(a)`, so after a noun a genderless pawn reads `a morte ele(a)` (2026-11-22) |
+
+### Hemogen, sanguophage and quest vocabulary (Biotech; Hemophage Warcasket, 2026-11-22)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| hemogen / hemogenic / sanguophage | hemogênio / hemogênico / sanguófago | | Biotech `Hemogen.label` (GeneCategoryDef), `Hemogenic.label`, `Sanguophage.label` (XenotypeDef, PawnKindDef) |
+| thrall | servo(a) | | Biotech `SanguophageThrall.label`; a mod's servos (the motors) are therefore `servomotores`, as Core `BionicJaw.description` writes `micro servomotores` |
+| drain (hemogen) / extract | drenar, drenagem as the neutral verb / extrair only where Biotech spends it | | Biotech `HemogenDrain.labelShortAdj` `drenagem`, Keyed `DrainRate` `Taxa de drenagem`, `CommandAutoRepairDesc` `drena sua energia`; `extrair` is Bloodfeed's (`Bloodfeed.description` `extraia o hemogênio`, `Bloodfeeder.description`) and the hemogen pack surgery's (`ExtractHemogenPack.label` `extrair pacote de hemogênio`) |
+| hemogen drain / hemogen craving / base hemogen gain | perda de hemogênio / desejo por hemogênio / Ganho de hemogênio | | Biotech `HemogenDrain.label`, `HemogenCraving.label`, Keyed `AbilityHemogenGain` |
+| deathrest / bloodfeed / bloodfeeder | descanso mortal / vampiro (ability), alimento de sangue (prisoner mode) / vampiro | | Biotech `Deathrest.label`, `Bloodfeed.label` per def type, `Bloodfeeder.label` |
+| crashed shuttle | transporte acidentado | | Core `ShuttleCrashed.label`, Biotech `sanguophageShuttleCrashedLetterLabel` |
+| pyrophobia / fire terror / panic-fleeing fire | pirofobia (gene) / terror ao fogo (mental break) / fugindo em pânico de fogo (mental state) | | Biotech `FireTerror.label` on the GeneDef and the MentalBreakDef, `PanicFleeFire.label` |
+| mental break / mood boost | colapso mental / impulso | `surto` or `impulso` for a mod's "rush" | `colapso mental` in 56 values (Biotech `FireTerror.description`), `surto mental` once (Core Keyed `MessageBondedAnimalMentalBreak`); `impulso` is Core's mood boost (`Party.letterText`, `PsychicSoothePulser.description`) and Biotech's `MechBoost.label` `impulso mecanoide` |
+| UV sensitivity (mild / intense) | sensibilidade UV leve / sensibilidade UV intensa | | Biotech `UVSensitivity_Mild.label`, `UVSensitivity_Intense.label` |
+| blood pumping / blood loss / bleeding rate | bombeio de sangue / perda de sangue / Sangramento | | Core `BloodPumping.label` (PawnCapacityDef), `BloodLoss.label`, Keyed `BleedingRate` |
+| torn off (injury destroyed label) | Arrancado | | Core `Scratch.injuryProps.destroyedLabel` |
+| intellectual (work tag) / will kill (cursor) | intelectual / irá matar | | Core Keyed `WorkTagIntellectual`, Biotech Keyed `WillKill` |
+| a damaged body part in a combat rule | `no(a) [recipient_part0_label]` | `no [recipient_part0_label]` | Core's melee pack hard-codes the masculine `no` before the part (7 lines), which misreads every feminine part; pt-BR's gender tables list no body part, so `[recipient_part0_definite]` would default masculine too, and the `(a)` hedge is vanilla's own (trait descriptions) |
 
 ## Grounded common vocabulary, VFE Pirates warcasket domain (RafaelNaymaier/Traducao-Vanilla-Expanded-PT-BR pack + Core, 2026-10-28)
 
@@ -314,6 +337,9 @@ are noted as coined in their rows; no glossary flags them as open.
   the correct spelling is `ressurreição`. Biotech `RepairMech.reportString`
   = `reparando TargeyA.` carries a broken token (`RepairMechRemote` has the
   right `TargetA`).
+- **`perder a cabeça` means losing one's temper**, so a line about a strike
+  that takes a head off writes `arrancar a cabeça` or `ficar sem a cabeça`
+  instead (Hemophage Warcasket, 2026-11-22).
 - `Miscellaneous` has no vanilla key; the nearest is `MiscRecordsCategory` =
   `Outros`. Core's `Vent` building is `saída de ventilação` (the temperature
   vent), so a gas vent should not reuse it (`válvulas` there).

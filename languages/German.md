@@ -115,7 +115,9 @@ list**; Schwert, Hammer, Klinge, Messer, Speer, Keule, Axt and Stab are.
 (decompile-verified 2026-10-11): `LanguageWorker_German.Pluralize` delegates
 to `LanguageWorker_English.Pluralize`, which tries `TryLookupPluralForm`
 against the active language's `plural` table (Core's `WordInfo/plural.txt`,
-auto-generated from Core labels and thin: no `Sprung`, no `Einheit`) and
+auto-generated from Core labels and thin: no `Sprung`, no `Einheit`, not
+even `Bauteil`, so a counted `ComponentIndustrial` prints "5 Bauteils"
+unless the mod ships `Bauteil;Bauteile`; tar-checked 2026-11-22) and
 otherwise appends `s`. A coined compound in a `{X_plural}` slot therefore
 ships as `…s` unless the mod supplies the line itself in
 `Languages/German/WordInfo/plural.txt` (`Treibstoffeinheit;Treibstoffeinheiten`);
@@ -262,6 +264,23 @@ strings unless noted):
 | Mote (an inherited mote label) | Mote | Partikel | Core `Mote_*` labels are untranslated in de |
 | Blue / Green / Pink | Blau / Grün / Rosa | | Core Keyed `Blue` blau, `Green` grün (capitalised as option labels like `Aus`); Core has no `Pink`, rosa from its descriptions (`Flamingo`) |
 | trait description pawn tokens | `{PAWN_objective}` is the accusative (ihn / sie), `{PAWN_pronoun}` the nominative | | Core `Abrasive`, `BodyPurist` descriptions |
+
+### Hemogen, sanguophage and quest vocabulary (Biotech; Hemophage Warcasket, 2026-11-22)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| hemogen / hemogenic / sanguophage | Hämogen / hämogenisch / Sanguophage (pl. Sanguophagen) | | Biotech `Hemogen.label` (GeneCategoryDef), `Hemogenic.label`, `Sanguophage.label` (XenotypeDef, PawnKindDef), `Sanguophage.description` |
+| drain (hemogen) | Entzug / entziehen | | Biotech `HemogenDrain.label` `Entzug von Hämogen`, Keyed `DrainRate` `Entzugsrate`, `CommandAutoRepairDesc` `entzieht ihm Energie` |
+| hemogen craving / base hemogen gain | Hämogen-Verlangen / Basis-Hämogengewinn | | Biotech `HemogenCraving.label`, Keyed `AbilityHemogenGain` |
+| deathrest / bloodfeeder / bloodfeed | Todesschlaf / Blutsauger / Blut saugen (ability), Blutmahlzeit (prisoner mode) | | Biotech `Deathrest.label` (every def type), `Bloodfeeder.label`, `Bloodfeed.label` per def type |
+| sanguophage master / thrall | Sanguophagenmeister / Sanguophagenmeisterin; Diener | | Biotech `Script_SanguophageShip` letters and description (switched on `sanguophage_gender`), `SanguophageThrall.label` |
+| crashed shuttle | abgestürzte Raumfähre; letter label `Raumfähre abgestürzt` | Shuttle | Core `ShuttleCrashed.label`, Biotech `sanguophageShuttleCrashedLetterLabel` |
+| pyrophobia / fire terror / panic-fleeing fire | Pyrophobie (gene) / Feuerterror (mental break) / panische Flucht vor Feuer (mental state) | | Biotech `FireTerror.label` on the GeneDef and on the MentalBreakDef, `PanicFleeFire.label` |
+| UV sensitivity (mild / intense) | leichte UV-Anfälligkeit / hohe UV-Anfälligkeit | | Biotech `UVSensitivity_Mild.label`, `UVSensitivity_Intense.label` |
+| blood pumping / blood loss / bleeding rate | Blutproduktion / Blutverlust / Blutung | | Core `BloodPumping.label` (PawnCapacityDef, vanilla's own reading), `BloodLoss.label`, Keyed `BleedingRate` |
+| torn off (injury destroyed label) | Abgerissen | | Core `Scratch.injuryProps.destroyedLabel` (`destroyedOutLabel` Herausgerissen, `Cut` Abgeschnitten, `Bite` Abgebissen) |
+| intellectual (work tag) / will kill (cursor) | Intellekt / Wird töten | | Core Keyed `WorkTagIntellectual`, Biotech Keyed `WillKill` |
+| "will kill {PAWN_objective}" | no vanilla pronoun to copy: Biotech's `WarningPawnWillDieFromBloodfeeding` is `Blutsaugen wird {PAWN_nameDef} töten.`; a key whose English has `{PAWN_objective}` uses the accusative row above (`wird das {PAWN_objective} töten`) | | see `lessons.md` on placeholder parity |
 
 ## Grounded common vocabulary, VFE Pirates warcasket domain (coined in Shipcracker Warcasket's 2026-09-26 pass, extended by Toxin Warcasket's 2026-10-13 and 2026-10-22 passes; 2026-10-28)
 

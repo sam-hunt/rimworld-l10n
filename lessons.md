@@ -32,9 +32,11 @@ the originating passes.
   *uncontracted* forms, so an already-elided `l'accès` or a hand-written `du`
   passes through untouched — which is exactly how vanilla fr authors its own
   data. The worker is a safety net for text assembled at runtime, not a
-  reason to write unnatural French; and because it runs at *load*, before
-  argument substitution, it can never help across a `{0}` or `[symbol]`
-  anyway. Verify a vanilla pattern actually works before copying it;
+  reason to write unnatural French. It runs on the finished string, after
+  arguments and symbols are substituted (see the `PostProcessed` lesson
+  below, which corrected an earlier "runs at load" note), so it does reach
+  across a `{0}` or `[symbol]`, except where a quote mark or colour tag sits
+  in front of the value. Verify a vanilla pattern actually works before copying it;
   frequency is not correctness (both es and fr ship a demonstrably broken
   contraction in their own combat packs).
 - **A "no hidden mechanics" worker is itself a finding, not a reason to
@@ -154,10 +156,14 @@ the originating passes.
   and both are worth knowing before you write one:** `{N_numCase ? … : … : …}`
   is rewritten back to `{N}` first, because it is the only ?-construct that
   prints its argument and therefore legitimately *replaces* the bare
-  placeholder (see `NUM_CASE_RE`); and `{lookup: …}` is **not** handled — a
-  nested `{lookup: {2}; Case; 3}` compares correctly only because the regex
-  finds the inner `{2}`, while `{lookup: [some_symbol]; Case; 1}` reads as one
-  invented placeholder and fails. Restructure rather than fight it.
+  placeholder (see `NUM_CASE_RE`); and a `{lookup: …}` or `{replace: …}`
+  span with no braces inside is removed before the comparison
+  (`REWRITE_CONSTRUCT_RE`, in the engine since 2026-08-22), so
+  `{lookup: [some_symbol]; Case; 1}` passes, while a nested
+  `{lookup: {2}; Case; 3}` is not matched by that regex and contributes its
+  inner `{2}`, which compares against the English `{2}` as it should.
+  (Corrected 2026-11-22 from a reading of the checker; an older note here
+  said the `[symbol]` form fails.)
 - **A caller can pass an argument its English never prints, and only the
   `[...]` form of it gets past the checker.** A mod that swaps a vanilla
   letter's text through a Keyed string (Medic Warcasket's gender-free
@@ -219,14 +225,19 @@ the originating passes.
   (2026-08-26, UWU's zh-Hant `TraitCostRuleDef` rules matching UMW's shipped
   trait labels — UMW's glossary now lists the 21 labels UWU depends on).
 
-- **`LanguageWorker.PostProcessed` runs in exactly one place:
-  `GrammarResolverSimple.Formatted`, after argument substitution**
-  (decompile-verified on 1.6.4871). Nothing post-processes DefInjected def
-  fields or a no-argument `.Translate()`; `DefInjectionPackage` only
-  converts `\n`. So every worker rewrite a language relies on (French
-  elision, any `PostProcessed` override) applies to formatted Keyed output
-  only, and a def label or description must be written in its final form by
-  hand. Check `languages/French.md` for the worked case.
+- **`LanguageWorker.PostProcessed` runs in two resolvers:
+  `GrammarResolverSimple.Formatted`, after argument substitution, and
+  `GrammarResolver.Resolve`, after the rule tree and its `lookup`/`replace`
+  functions resolve and before `CapitalizeSentences`** (decompile-verified
+  2026-11-22 on 1.7.5014; this corrects an earlier note, decompiled on
+  1.6.4871, that named `Formatted` as the only call site). Beyond those two,
+  only the article helpers `With(In)DefiniteArticlePostProcessed` call it.
+  So formatted Keyed output and every rule-pack text (combat log, tales,
+  generated names and quest text) get the worker's rewrites, French elision
+  and Korean josa included. Nothing post-processes DefInjected def fields or
+  a no-argument `.Translate()`; `DefInjectionPackage` only converts `\n`, so
+  a def label or description must be written in its final form by hand.
+  Check `languages/French.md` for the worked case.
 - **Free prose is where generated text leaks English syntax; mirrored
   strings do not.** The family's first native-player complaint (Russian,
   LocalMineralScanner, 2026-09-19) called the text rigid and machine-like.
@@ -319,9 +330,15 @@ the originating passes.
   `InjectIntoData_BeforeImpliedDefs` has already injected the mod's own
   defs by then, so the copy carries the translated text.
 - **A coined `chargeNoun` may need a Gender line as well as a plural one.**
-  Vanilla's German and Castilian reload tooltips switch on
-  `{CHARGENOUN_gender ? … : … : …}` (de `Stat_Thing_ReloadPerCharge_Desc`
-  and `Stat_Thing_ReloadDestroyOnEmpty_Desc`, es the latter). The game
+  Vanilla's German reload tooltips switch on
+  `{CHARGENOUN_gender ? … : … : …}` (`Stat_Thing_ReloadPerCharge_Desc` and
+  `Stat_Thing_ReloadDestroyOnEmpty_Desc`), and Castilian's
+  `Stat_Thing_ReloadPerCharge_Desc` writes `{CHARGENOUN_indefinite}`, whose
+  `un`/`una` the Spanish worker picks from the same gender lookup. (Corrected
+  2026-11-22 against the 1.7.5014 tar: no Castilian Keyed string uses
+  `CHARGENOUN_gender`, and its `Stat_Thing_ReloadDestroyOnEmpty_Desc` is the
+  genderless "Este objeto desaparecerá tras su último uso."; the
+  2026-10-13 note credited that string with the switch.) The game
   resolves the gender from `WordInfo/Gender/{Male,Female,Neuter}.txt` in
   every active language directory, mods included (`LanguageWordInfo.LoadFrom`,
   lowercased lookup, masculine on a miss), and Core's tables list vanilla's
@@ -331,8 +348,8 @@ the originating passes.
   `TryLoadFromFile` registers every non-empty line verbatim; Neuter maps to
   the third option of a three-way switch, so de prints `ein Medizinkit`,
   Medic Warcasket 2026-11-05). French, Portuguese, Russian, Korean,
-  Japanese and both Chinese Keyed never switch on it (grep
-  `CHARGENOUN_gender` over the tar's Keyed before deciding), so no file helps
+  Japanese and both Chinese Keyed use only `{CHARGENOUN_plural}` (grep
+  `CHARGENOUN_` over the tar's Keyed before deciding), so no file helps
   there; pt-BR's frames hard-code masculine (`um {CHARGENOUN}`), so prefer a
   masculine coinage. The checker cannot see this; the glossary row of the
   noun names the file. (Shipcracker's `Treibstoffeinheit` and `unidad de
@@ -421,6 +438,84 @@ name-grammar noun for any mod that adds name generation.
   Imperial, sealed, the settings words, VEF's `Using ability: {0}`, a
   reloadable's `on cooldown`) sit in the main table like any other grounded
   row. (2026-10-28, Medic Warcasket.)
+- **A combat log entry hands its rule pack a fixed set of body-part
+  symbols** (decompile-verified 2026-11-22 on 1.7.5014,
+  `Verse.PlayLogEntryUtility.RulesForDamagedParts`, which
+  `LogEntry_DamageResult` calls with the prefix `recipient_part`; Hemophage
+  Warcasket's strike log). For each damaged part N it adds the rules
+  `recipient_partN_label`, `recipient_partN_definite` and
+  `recipient_partN_indefinite` (the article forms from the worker, gender
+  from `WordInfo/Gender`) and the constants `recipient_partN_destroyed`
+  (`True`/`False`) and `recipient_partN_gender` (`Male`/`Female`/`None`, from
+  `ResolveGender` on the label), which rule conditions can test. The same
+  come again per outcome as `recipient_part_destroyedI_*` and
+  `recipient_part_damagedI_*` with an `_outside` constant, plus
+  `recipient_part_count`, `recipient_part_destroyed_count` and
+  `recipient_part_damaged_count`. The vanilla packs build on them
+  differently: es and fr write `[recipient_part0_definite]` in their lines,
+  de reaches it only through helper rules (`recipient_part0_article_acc`,
+  `recipient_part0_possessive_acc`) defined in its `Combat_MeleeIncludes`
+  pack, and pt-BR hard-codes `no [recipient_part0_label]`. A translation
+  cannot add an include to a mod's RulePackDef, so a German translation
+  whose pack does not already include `Combat_MeleeIncludes` copies those
+  helper lines into the mod's own pack. The `X_nameDefNom`/`Gen`/`Dat`/`Acc`
+  rules for INITIATOR, RECIPIENT and SUBJECT need no copying: German defines
+  them in `GlobalUtility.rulePack.rulesStrings` (`RulePacks_Global.xml`), and
+  `GrammarResolver.Resolve` adds `RulePackDefOf.GlobalUtility.RulesPlusIncludes`
+  to every request, so any rule pack has them.
+- **A string that prints "N label" through `Pluralize(label, count)` has to
+  guard the count in French and fill table gaps elsewhere**
+  (decompile-verified 2026-11-22 on 1.7.5014, tar-checked the same day;
+  Hemophage Warcasket's strike count). Every worker returns the label
+  unchanged for a count under two (the base `TryLookupPluralForm` refuses
+  `count < 2`, and English, Spanish and Russian test it again) except
+  `LanguageWorker_French.Pluralize`, which never reads `count`, so
+  `Pluralize("composant", 1)` returns "composants"; a mod passes the bare
+  label below two itself. From two up, vanilla's own component shows the
+  table gaps: Castilian Core labels `ComponentIndustrial` with the plural
+  `componentes` (so "1 componentes" even with the guard), German Core's
+  `plural.txt` has no `Bauteil` line ("5 Bauteils"), pt-BR ships no plural
+  table at all ("5 componente"), and Russian prints the nominative plural
+  from five up ("5 компоненты") because Core's `Case.txt` has no row for the
+  plural form. The per-language files carry each fix.
+- **A counted noun built in code as number, space, label reads as a value
+  readout in Chinese, Japanese and Korean** (Hemophage Warcasket,
+  2026-11-22). The three count with a measure word or counter that such
+  code never supplies, while vanilla's own counted text writes one
+  (Biotech's crashed shuttle quest: zh-Hans `[thrallCount]名血仆`, ko
+  `[thrallCount]명의 흡혈종복`). Translations therefore place the argument
+  where vanilla puts a capacity or cost value (after a colon, in a stat-like
+  slot), and a mod that wants natural counting gives each counted noun a
+  Keyed format string of its own. Korean josa after such an argument
+  resolve off the label's last syllable, since `ReplaceJosa` reads the
+  character directly before the marker (decompile-verified on 1.7.5014); a
+  marker straight after the digit is the digit trap in `languages/Korean.md`.
+- **The checker's exact placeholder parity can force a pronoun token that
+  vanilla's parallel string avoids** (Hemophage Warcasket, 2026-11-22). An
+  English key with `{PAWN_objective}` needs that token in every translation,
+  yet Biotech's `WarningPawnWillDieFromBloodfeeding` ("... will kill
+  {PAWN_objective}.") uses it only in es, ko and both Chinese: fr writes
+  `{PAWN_gender ? le : la : le/la}`, pt-BR and ja `{PAWN_pronoun}`, ru
+  `{PAWN_possessive}` and de no pronoun. Core `Keyed/Grammar.xml`'s
+  `ProhimObj`/`ProherObj`/`ProitObj` decide how to phrase around it: fr
+  `lui`/`elle`/`ce/cette`, stressed forms that fit after a preposition
+  (`sera fatal pour {PAWN_objective}`), though a genderless pawn reads
+  `ce/cette`; pt-BR `dele`/`dela`/`ele(a)`, after a noun (`a morte
+  {PAWN_objective}`), where a genderless pawn reads `ele(a)`; ru
+  `ему`/`ей`/`ему`, a dative (`будет стоить {PAWN_objective} жизни`); ja
+  `彼を`/`彼女を`/`この人物を`, which carry their を (`{PAWN_objective}殺す`);
+  de `ihn`/`sie`/`es`, a plain accusative. Phrase around the token; the
+  checker and the English stay as they are.
+- **No vanilla language has a player-facing word for "threat points"**
+  (tar-checked 2026-11-22 in all nine). The one def that names them,
+  `HistoryAutoRecorderDef` `ThreatPoints`, carries the English joke label
+  "fun points /10" and sits in the history tab's dev-mode-only `Debug`
+  group, and the translations render the joke faithfully (zh-Hans
+  乐趣点数/10, ja 娯楽ポイント /10, de Spaß-Punkte / 10, pt-BR pontos de
+  diversão /10; French has no line). No English or translated Keyed string
+  says "threat points", so a mod that shows the storyteller's points (a
+  quest floor, a settings slider) coins its own term per language rather
+  than borrowing that label.
 
 ## Tooling lessons (cross-mod, not language-specific)
 

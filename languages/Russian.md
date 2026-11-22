@@ -52,11 +52,13 @@ mechanism for each.
   well as Keyed (see the FactionDef/SitePartDef examples in the vocabulary
   table below). **A miss degrades gracefully** — `TryLookUp` returns the
   (lowercased) key unchanged — so a mod-coined label just stays nominative
-  rather than erroring. Two limits worth knowing: the checker-style
-  placeholder comparison only sees a *nested* `{N}` (`{lookup: {2}; Case; 3}`
-  is fine, `{lookup: [some_symbol]; Case; 1}` reads as one spurious
-  placeholder and fails), and a mod-coined label is never in `Case.txt`
-  anyway — so when the argument is a `[symbol]`, restructure the sentence
+  rather than erroring. The checker passes both forms: it compares only a
+  *nested* `{N}` (`{lookup: {2}; Case; 3}` against the English `{2}`) and
+  drops a brace-free `{lookup: [some_symbol]; Case; 1}` before comparing
+  (`REWRITE_CONSTRUCT_RE`; corrected 2026-11-22 from a reading of the
+  checker, which an earlier note here said fails the `[symbol]` form). The
+  limit that remains is that a mod-coined label is never in `Case.txt`, so
+  when the argument is a mod's own `[symbol]`, restructure the sentence
   instead of reaching for `lookup`.
 - **`LanguageWorker_Russian` *does* override `TryLookUp`, and it lowercases
   the key first** — this is the behavior a `lookup` miss falls back to, and
@@ -78,6 +80,21 @@ mechanism for each.
   `{X_labelPlural}` pluralizes correctly only when Core's table lists it
   (it does for `AncientCryptosleepCasket`; decompile-verified 2026-10-18 on
   1.7.4981).
+- **A counted `Pluralize(label, n)` from five up prints the nominative
+  plural unless `Case.txt` has a row for the plural form** (decompile- and
+  tar-verified 2026-11-22 on 1.7.5014). For `n` of two or more the worker
+  finds the plural, then looks up the genitive (index 1) of the singular and
+  of the plural in `Case.txt` and hands them to `GetFormForNumber`
+  (singular genitive for 2 to 4, plural genitive for 5 up and the teens).
+  Its `TryLookUp` reports success on a miss with the lowercased key, so a
+  plural form with no row of its own comes back as itself. Core's
+  `Plural.txt` lists `компонент; компоненты` and `Case.txt` has the
+  singular row but none for `компоненты`, so "2 компонента" is right and
+  "5 компоненты" wrong; 346 of `Plural.txt`'s 565 plural forms have no
+  `Case.txt` row. A mod that prints a count ships the plural's six forms in
+  its own `case.txt` (`компоненты; компонентов; компонентам; компоненты;
+  компонентами; компонентах`), or uses `{N_numCase ? … : … : …}` in a Keyed
+  string instead.
 
 ## Style and corpus findings
 
@@ -178,6 +195,25 @@ strings unless noted):
 | autocast (VEF abilities) | автоприменение | | VEF community pack Keyed `VFEA.RClickToAuto` / `VFEA.RClickToNoAuto` (`Правый клик включит автоприменение.`) |
 | suppressability (Combat Extended) | чувствительность к подавлению | | CE's own ru `Suppressability.label` |
 | trait description pawn tokens | `{PAWN_objective}` is dative (`ему`/`ей`), `{PAWN_possessive}` genitive/accusative (`его`/`её`, `у н{PAWN_possessive}` after a preposition), `{PAWN_pronoun}` nominative | | Core `Bloodlust` (`{PAWN_objective} нравится`), `Ascetic` (`У н{PAWN_possessive}`), `Wimp` |
+
+### Hemogen, sanguophage and quest vocabulary (Biotech; Hemophage Warcasket, 2026-11-22)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| sanguophage | гемофаг | сангвофаг, any new hemo- or sanguo- coinage | Biotech `Sanguophage.label` (XenotypeDef, PawnKindDef); vanilla already spends the гемо- stem on the sanguophage, so a mod's own hemo- or sanguo- word reads as a second name for it |
+| hemogen / hemogenic | гемоген / гемогеничный (`гемогеничен`, `гемогенична`) | | Biotech `Hemogen.label`, Keyed `AbilityDisabledNoHemogenGene`; the gene's own label is the noun `гемогеничность` (`Hemogenic.label`) |
+| sanguophage master / thrall | гемофаг-повелитель / трэлл (pl. трэллы) | | Biotech `Script_SanguophageShip` letters, `SanguophageThrall.label` and `labelPlural` |
+| hemogen cost / base hemogen gain | Затраты гемогена / Базовый прирост гемогена | | Biotech Keyed `AbilityHemogenCost`, `AbilityHemogenGain` |
+| hemogen craving / hemogen drain (gene) | гемогенное голодание / гемогенная нестабильность | | Biotech `HemogenCraving.label`, `HemogenDrain.label` |
+| draw hemogen out | извлекать / откачать | | Biotech `Bloodfeed.description`, `Bloodfeeder.description` (`извлекать гемоген из свежей тёплой крови`), `ExtractHemogenPack.label` `откачать гемоген` |
+| deathrest / bloodfeed / bloodfeeder | торпор / укус (ability), корм (prisoner mode) / кровоедство | | Biotech `Deathrest.label`, `Bloodfeed.label` per def type, `Bloodfeeder.label` |
+| pyrophobia / fire terror / panic-fleeing fire | пирофобия (gene) / страх перед огнём (mental break) / паника от огня (mental state) | | Biotech `FireTerror.label` on the GeneDef and the MentalBreakDef, `PanicFleeFire.label` |
+| UV sensitivity (mild / intense) | чувствительность к солнцу / сильная чувствительность к солнцу | | Biotech `UVSensitivity_Mild.label`, `UVSensitivity_Intense.label` |
+| blood pumping / blood loss / bleeding rate | кровообращение / потеря крови / Кровотечение | | Core `BloodPumping.label` (PawnCapacityDef), `BloodLoss.label`, Keyed `BleedingRate` |
+| crashed shuttle | Разбившийся челнок (letter label), разбитый челнок | | Biotech `sanguophageShuttleCrashedLetterLabel`, Core `ShuttleCrashed.label` |
+| sanguophage meeting (quest name) | generated as `[meetNoun] [meetAdjective]`, e.g. встреча гемофагов | | Biotech `SanguophageMeetingHost.questNameRules`; no fixed label |
+| torn off (injury destroyed label) / intellectual (work tag) / will kill (cursor) | оторвано / Умственная работа / Убьёт | | Core `Scratch.injuryProps.destroyedLabel`, Keyed `WorkTagIntellectual`, Biotech Keyed `WillKill` |
+| the player's colony | поселение | колония | Core Keyed has 115 values with `поселени-` and none with `колони-`, Biotech Keyed 15 and none, and the crashed shuttle quest's `assaultBeginLetterText` says `начали штурм поселения`; DefInjected keeps `колония` for colonies in the lore sense (backstories, `Yttakin.description`). Medic Warcasket's shipped Keyed (`MDWC_SectionStrangerDesc`, `MDWC_StrangerResearchDesc`) writes `колония` and follows at its next pass |
 
 ## Grounded common vocabulary, VFE Pirates warcasket domain (OneCodeUnit/VanillaRussianExpanded pack + Core, 2026-10-28)
 

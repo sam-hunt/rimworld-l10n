@@ -387,6 +387,30 @@ Reload-slot read-aloud for a `chargeNoun` (Core Keyed): `CommandReload_NoCharges
 `CHARGENOUN_gender` anywhere. The 一{CHARGENOUN} slot takes the noun with no
 classifier, which favours a noun that tolerates 一X (Medic ships 藥包 and 針劑).
 
+## Grounded common vocabulary, hemogen, sanguophage and quest domain (Biotech; Hemophage Warcasket, 2026-11-22)
+
+| English | Use | Why |
+|---|---|---|
+| sanguophage | 噬血者, in every slot | Biotech `Sanguophage.label` on the XenotypeDef and PawnKindDef, the scenario, both quests, `shipAdjective` 噬血者的. Unlike zh-Hans (赫血种 / 血族), Traditional has one word: 赫血 and 血族 occur nowhere in the zh-Hant values |
+| hemogen / hemogenic | 血原 / 血原性 (`血原性人士`, `非血原性人類`) | Biotech `Hemogen.label`, `Hemogenic.label`, Keyed `AbilityDisabledNoHemogenGene`, `AlertLowHemogenDesc` |
+| hemogen craving / hemogen drain (gene) / base hemogen gain | 血原渴求 / 血原流失 / 基礎血原所得 | Biotech `HemogenCraving.label`, `HemogenDrain.label`, Keyed `AbilityHemogenGain` |
+| bloodfeed / bloodfeeder | 吸血 (prisoner mode 只供吸血) / 吸血者 | Biotech `Bloodfeed.label` per def type, `Bloodfeeder.label` |
+| thrall / deathrest | 血奴 / 絕息 | Biotech `SanguophageThrall.label`, `Deathrest.label` (every def type) |
+| crashed shuttle | 墜落的太空梭 (letter label), 墜毀的太空梭 | Biotech `sanguophageShuttleCrashedLetterLabel`, Core `ShuttleCrashed.label` |
+| UV sensitivity (mild / intense) | 紫外光敏感 / 極端紫外光敏感 | Biotech `UVSensitivity_Mild.label`, `UVSensitivity_Intense.label` |
+| pyrophobia / fire terror / panic-fleeing fire | 畏火 (gene) / 火焰恐懼 (mental break) / 逃離火場 (mental state) | Biotech `FireTerror.label` on the GeneDef and the MentalBreakDef, `PanicFleeFire.label` |
+| blood pumping / blood loss / melee damage factor | 血液循環 / 失血 / 近戰傷害系數 | Core `BloodPumping.label` (PawnCapacityDef), `BloodLoss.label`, `MeleeDamageFactor.label` (vanilla spells 系數, never 係數) |
+| will kill (cursor) / servomotors | 會殺死 / 伺服機構 | Biotech Keyed `WillKill`; Core `BionicJaw.description`, `BionicArm.description`, `BionicLeg.description` |
+| rumor frame | 有些人認為… / 一些人認為… | Biotech `Sanguophage.description` (XenotypeDef) closing paragraph; Core `GoJuice.description` 有些人認為這是缺點 |
+| a work type's `labelShort` in a `{0}` | 擔任{0} | Core `WorkTypeDef` `labelShort`s are mostly person nouns (研究員, 鍛造師, 醫生, 礦工, 工匠), so a frame naming the work reads as a role; vanilla prose takes a role with 擔任 (`Chef52.description` 擔任星級主廚) |
+| a confirmation question | ends `嗎?` with an ASCII `?` in Biotech | Biotech values carry 20 `嗎?` against 4 `嗎？` (`WarningPawnWillDieFromBloodfeeding` 你確定嗎?); Core leans the other way (32 fullwidth, 9 ASCII), so a Biotech-themed dialog follows Biotech |
+
+The zh-Hant Core and Biotech data ship no `WordInfo` folder (tar-checked
+2026-11-22), so no gender, plural or case table backs a zh-Hant string. For
+blood words, `ChineseSimplified.md`'s pitfall on the mainland review rules
+applies here too: the official text writes 失血 (18 values), 吸血 (69) and 血原 (109) plainly,
+and a mod does the same.
+
 ## RulePackDef / name-generation grammar
 
 Official zh-Hant `NamerUniqueWeapon` (Odyssey

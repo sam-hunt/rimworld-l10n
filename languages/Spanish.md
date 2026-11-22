@@ -205,7 +205,7 @@ strings unless noted):
 | **purple (weapon-adjacent colour)** | **púrpura** | morado | Landmine: Core's generic `ColorDef`s say `morado`, but Odyssey's own item-specific colour defs say `púrpura` — match the nearer/more specific file, not the generic one |
 | wood / plasteel / uranium / jade / steel / silver / gold | madera / **plastiacero** / uranio / jade / acero / plata / oro | plasacero, plasteel | Core labels + `stuffAdjective` — plasteel is counterintuitive, always check |
 | chemfuel | **biocombustible** | químicombustible, combustible químico | Core `Chemfuel` — counterintuitive, like German's `Sprit` |
-| components / advanced components | componentes / componentes avanzados | piezas | `ComponentIndustrial`, `ComponentSpacer` |
+| components / advanced components | componentes / componentes avanzados | piezas | `ComponentIndustrial`, `ComponentSpacer`. Both labels are plural, and Core's `plural.txt` maps `componentes;componentes`, so a count built from the label prints "1 componentes" (`Pluralize` returns a label unchanged under two); give a counted component its own Keyed frame (tar-checked 2026-11-22) |
 | tech levels (enum labels) | neolítico / medieval / industrial / era espacial / ultra / arqueoteca | espacial, ultratech, arquitec- | Core `TechLevel_*` — archotech = `arqueoteca`, ultratech = plain `ultra`, neither transliterates |
 | ultratech / archotech (attributive, in prose only) | ultratecnológico / arqueotecnológico | | vanilla prose attests these; the "never ultratech" ban applies to the enum labels only |
 | Structure (architect category) | estructuras | estructura | `Structure.label` is plural, exactly as in German |
@@ -256,6 +256,23 @@ strings unless noted):
 | Pink (an option label) | rosa | rosado | No Core `Pink` Keyed; `Hair_Pink.label` pelo rosa (`Structure_Pink` is rosa pastel) |
 | gauge | indicador | | Core Keyed `VisibleMoodDesc` "un indicador visual"; Toxin `TXWC_TankCapacityDesc` |
 | suppressability (Combat Extended) | supresibilidad | | CE's own es `Suppressability.label` |
+
+### Hemogen, sanguophage and quest vocabulary (Biotech; Hemophage Warcasket, 2026-11-22)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| hemogen / hemogenic / sanguophage | hemógeno / hemogénico / sanguífago | | Biotech `Hemogen.label` (GeneCategoryDef), `Hemogenic.label`, `Sanguophage.label` (XenotypeDef, PawnKindDef) |
+| hemogen drain / hemogen craving / base hemogen gain | drenado de hemógeno / antojo de hemógeno / Ganancia base del hemógeno | | Biotech `HemogenDrain.label`, `HemogenCraving.label`, Keyed `AbilityHemogenGain` |
+| deathrest / bloodfeed / bloodfeeder | mortisueño (hediff `mortisoñando`) / hemoalimentarse (ability), hemoalimentar (prisoner mode) / chupasangre | | Biotech `Deathrest.label`, `Bloodfeed.label` per def type, `Bloodfeeder.label` |
+| thrall | esclavo on the pawn kind, sanguiesclavo in the crashed shuttle quest | | Biotech `SanguophageThrall.label` against `Script_SanguophageShip`'s letters and description and `Interactions_Social` (`los sanguiesclavos`); quest-style prose follows the quest, a label slot the pawn kind |
+| sanguophage master / crashed shuttle | maestro sanguífago / transbordador estrellado | | Biotech `Script_SanguophageShip`, `sanguophageShuttleCrashedLetterLabel`, Core `ShuttleCrashed.label` |
+| pyrophobia / fire terror / panic-fleeing fire | pirofobia (gene) / terror al fuego (mental break) / huyendo por pánico al fuego (mental state) | | Biotech `FireTerror.label` on the GeneDef and the MentalBreakDef, `PanicFleeFire.label` |
+| UV sensitivity (mild / intense) | sensibilidad leve a rayos UV / super sensibilidad UV | | Biotech `UVSensitivity_Mild.label`, `UVSensitivity_Intense.label` |
+| blood pumping / blood loss / bleeding rate | bombeo de sangre / pérdida de sangre / Hemorragia | | Core `BloodPumping.label` (PawnCapacityDef), `BloodLoss.label`, Keyed `BleedingRate` |
+| torn off (injury destroyed label) | Desgarrado(a) | | Core `Scratch.injuryProps.destroyedLabel` |
+| mood | humor (the need) / estado de ánimo (Biotech's gene category) | | Core `Mood.label` (NeedDef), Biotech `Mood.label` (GeneCategoryDef) |
+| intellectual (work tag) / will kill (cursor) | intelectual / Matará | | Core Keyed `WorkTagIntellectual`, Biotech Keyed `WillKill` |
+| a damaged body part in a combat rule | `[recipient_part0_definite]` is safe for vanilla parts | | Core `WordInfo/Gender` lists the limbs and head, sided custom labels included (`pierna izquierda`, `mano derecha` Female; `brazo izquierdo` Male), so the worker's `el`/`la` agrees |
 
 ## Grounded common vocabulary, VFE Pirates warcasket domain (Cito2310 community pack + Core, 2026-10-28)
 
@@ -326,8 +343,13 @@ there.
 
 - **A coined feminine charge noun needs a `WordInfo/Gender/Female.txt`
   line** (2026-10-13, Toxin Warcasket): Core's
-  `Stat_Thing_ReloadDestroyOnEmpty_Desc` switches `{CHARGENOUN_gender ? o : a}`
-  and a miss is masculine (`unidad` → `último unidad` without the line).
+  `Stat_Thing_ReloadPerCharge_Desc` writes `{CHARGENOUN_indefinite}`, whose
+  article the worker takes from the gender tables, and a miss is masculine
+  (`unidad` → `un unidad` without the line). Corrected 2026-11-22 against
+  the 1.7.5014 tar: no Castilian Keyed string uses `CHARGENOUN_gender`, and
+  `Stat_Thing_ReloadDestroyOnEmpty_Desc` is the genderless "Este objeto
+  desaparecerá tras su último uso."; the earlier note credited that string
+  with a `{CHARGENOUN_gender ? o : a}` switch.
   `StatsReport_ReloadRemainingChargesMultipler` hard-codes `las
   {CHARGENOUN_plural}`, a vanilla slip for masculine nouns; nothing to do.
 - Grounded 2026-10-13: "requires restart" = `requiere un reinicio` (Core

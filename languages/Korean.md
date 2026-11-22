@@ -212,6 +212,23 @@ strings unless noted):
 | trait description tokens | `{PAWN_nameDef}(은)는` / `{PAWN_pronoun}는` / `{PAWN_objective}` bare | | Core trait descriptions; Grammar `ProhimObj` = 그를, so `{PAWN_objective}` already carries its 를 and takes no particle |
 | Blue / Green / Pink | 파란색 / 녹색 / 분홍색 | | Core Keyed `Blue`, `Green`; no `Pink` key, `Hair_Pink.label` (분홍색 머리카락) |
 
+### Hemogen, sanguophage and quest vocabulary (Biotech; Hemophage Warcasket, 2026-11-22)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| hemogen / hemogenic / sanguophage | 혈액정수 / 흡혈성 / 생귀오파지 | | Biotech `Hemogen.label`, `Hemogenic.label`, `Sanguophage.label` (XenotypeDef, PawnKindDef). 흡혈성 contains the bloodfeeding word 흡혈 (`Bloodfeed.label`), so naming the gene already evokes biting; the neutral verb for drawing hemogen out is 추출 (`ExtractHemogenPack.label` `혈액팩 추출`) |
+| thrall / sanguophage master | 흡혈종복 / 생귀오파지 주인 | | Biotech `SanguophageThrall.label`, `Script_SanguophageShip` letters and description |
+| crashed shuttle | 추락한 왕복선 | | Core `ShuttleCrashed.label`, Biotech `sanguophageShuttleCrashedLetterLabel` |
+| hemogen craving / base hemogen gain / deathrest | 혈액정수 갈망 / 기본 혈액정수 획득량 / 죽음안식 (hediff 죽음안식 중) | | Biotech `HemogenCraving.label`, Keyed `AbilityHemogenGain`, `Deathrest.label` |
+| UV sensitivity (mild / intense) | 자외선 민감성 / 극심한 자외선 민감성 | | Biotech `UVSensitivity_Mild.label`, `UVSensitivity_Intense.label` |
+| pyrophobia / fire terror / panic-fleeing fire | 불 공포증 (gene) / 화재 테러 (mental break) / 불에서 도망치는중 (mental state) | | Biotech `FireTerror.label` on the GeneDef and the MentalBreakDef, `PanicFleeFire.label`. The break's official 화재 테러 reads as an arson attack, so prose about the gene's effect leans on 불 공포증 and the state's wording |
+| blood pumping / blood loss / body size | 혈액 순환 / 혈액 손실 / 신체 크기 | | Core `BloodPumping.label` (PawnCapacityDef), `BloodLoss.label`, Keyed `BodySize` |
+| intellectual (work tag) | 지적노동 | | Core Keyed `WorkTagIntellectual` |
+| will kill (cursor) | 사망 | | Biotech Keyed `WillKill`; cursor labels are bare nominal forms with no period |
+| "rush" (a hediff noun) / "hemo-" (a prefix) | 쇄도 / 헤모 | | Biotech `GlucosoidRush.label` `글루코소이드 쇄도`, `PsychofluidRush.label`; the Bloodfeeding meme's `memeHyphenPrefix` `헤모` |
+| rumor frame | 어떤 사람들은 …라고 생각합니다 / 어떤 사람들은 …다고 믿기도 합니다 | | Biotech `Sanguophage.description` (XenotypeDef), its closing paragraph |
+| hour (short suffix) | 시 | | Core Keyed `LetterHour`; vanilla uses it for clock times (`DateReadout`) and short durations alike (`LetterWithTimeout`), so `{0}시` alone reads as a clock time and a mod's duration writes `{0}시간` (`PeriodHours`) or adds 동안 |
+
 ## Grounded common vocabulary, VFE Pirates warcasket domain (RimWorldKorea RMK pack + Core, 2026-10-28)
 
 VFE Pirates ships English only. The community translation these terms were
@@ -288,7 +305,10 @@ phrase; the set-specific coinages each repo lists stay pending there.
   which read swapped against their meaning but are what players see in-game,
   so follow them (2026-10-13, Toxin Warcasket).
 - ko Keyed never switches on `CHARGENOUN_gender`, so no `WordInfo/Gender`
-  file is ever needed.
+  file is ever needed. Core and Biotech Korean ship no `WordInfo` folder at
+  all (tar-checked 2026-11-22), so no plural, case or gender table backs a
+  Korean string: `Pluralize` returns the label unchanged and every gender
+  lookup misses to Male.
 - **Toggle frame, family versus vanilla** (Medic Warcasket, 2026-11-05): the
   warcasket family ships `켜면 …. 끄면 …. 기본값: 켜짐.` (Shipcracker
   `SCWC_VacuumBurnDesc`, Toxin, Medic). Vanilla Core/Odyssey tooltips use

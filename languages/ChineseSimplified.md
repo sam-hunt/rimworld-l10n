@@ -232,6 +232,25 @@ reinforces market value above.
 | trait description pawn tokens | keep `{PAWN_nameDef}`, `{PAWN_pronoun}`, `{PAWN_objective}` in place | | Core `Wimp` (一点小伤小疼就能让{PAWN_objective}晕过去), `Tough` |
 | suppressability (Combat Extended) | 压制敏感度 | | CE's own zh-Hans `Suppressability.label` |
 
+### Hemogen, sanguophage and quest vocabulary (Biotech; Hemophage Warcasket, 2026-11-22)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| sanguophage (the xenotype) / sanguophages (as people) | 赫血种 / 血族 | | Biotech names the xenotype 赫血种 (`Sanguophage.label` and `descriptionShort` on the XenotypeDef, `SanguophageChat.label` 赫血种交谈, one `meetAdjective`) and the people 血族 (`Sanguophage.label` on the PawnKindDef and ScenarioDef, both quests' letters and descriptions, `shipAdjective`/`meetAdjective`). The xenotype description itself frames 血族 as archotech-enhanced xenohumans and 赫血种 as their most famous line, and the quests' info box reads 关于血族（赫血种）. A label naming the xenotype takes 赫血种, prose about sanguophages as people takes 血族 |
+| hemogen / hemogenic | 血原质 / 血原化 (the gene) | | Biotech `Hemogen.label`, `Hemogenic.label`. Vanilla renders "hemogenic" four ways: 血原化 (the gene, and `AlertLowHemogenDesc` 无血原化基因组的人类), 血之能力者 (Keyed `AbilityDisabledNoHemogenGene`), 渴血症 (`HemogenPack.description` 有渴血症的人, a word `AlertLowHemogenDesc` also spends on the craving), and 拥有“血原化”基因的人 (`BloodTransfusion.description`; `Hemogenic.resourceDescription` has the negative 没有“血原化”基因的人类); the last is the clean form for prose |
+| hemogen craving / hemogen drain (gene) / base hemogen gain | 血原质渴求 / 血原耗散 / 基础血原质获取 | | Biotech `HemogenCraving.label` (HediffDef), `HemogenDrain.label`, Keyed `AbilityHemogenGain` |
+| amount of hemogen | 血原质储量 | 血原质量 | Biotech `BloodTransfusion.description`, Keyed `AutoTakeHemogenDesc` 血原质储量低于{MIN}; see the tell below |
+| thrall / sanguophage master | 血仆 / 血族主人 | | Biotech `SanguophageThrall.label`, `Script_SanguophageShip` letters and description |
+| crashed shuttle | 坠毁的穿梭机 | | Biotech `sanguophageShuttleCrashedLetterLabel`; Core `ShuttleCrashed.label` is the Royalty-flavored 坠毁的帝国穿梭机, so a sanguophage's shuttle follows the letter |
+| sanguophage meeting (quest name) | generated as `[meetAdjective][meetNoun]`, e.g. 血族会面 | | Biotech `SanguophageMeetingHost.questNameRules` (`meetAdjective` 血族, `meetNoun` 会面) |
+| bloodthirsty | 嗜血 is spent | 嗜血 for hemogenic | Biotech `Bloodfeeder.symbolPack` suffix 嗜血 and both sanguophage quests' name adjectives; Core backstory titles (嗜血的海盗) |
+| extract (hemogen) / bloodfeed | 抽取 / 汲血 | | Biotech `ExtractHemogenPack.label` 抽取血原包, `ExtractHemogenPack.description` 抽取血原质; `Bloodfeed.label` and `Bloodfeeder.label` 汲血 |
+| pyrophobia / fire terror / panic-fleeing fire | 恐火症 (gene) / 畏惧火焰 (mental break) / 逃离火焰 (mental state) | | Biotech `FireTerror.label` on the GeneDef and the MentalBreakDef, `PanicFleeFire.label` |
+| UV sensitivity (mild / intense) | 日光敏感 / 日光过敏 | | Biotech `UVSensitivity_Mild.label`, `UVSensitivity_Intense.label` |
+| deathrest / blood pumping / blood loss | 死眠 / 血液循环 / 失血 | | Biotech `Deathrest.label`; Core `BloodPumping.label` (PawnCapacityDef), `BloodLoss.label` |
+| intellectual (work tag) / will kill (cursor) | 智识工作 / 将会死亡 | | Core Keyed `WorkTagIntellectual`, Biotech Keyed `WillKill` |
+| servomotors / tear off (combat log) | 伺服马达 / 撕下 | | Core `BionicJaw.description` 一套微型伺服马达; Core `RulePacks_Maneuvers` `destroyed_past`/`destroyed_present` 撕下 |
+
 ## Grounded common vocabulary, VFE Pirates warcasket domain (q847633684/Vanilla-Expanded-ZH pack + Core, 2026-10-28)
 
 VFE Pirates ships English only; its terms are grounded against the community
@@ -311,6 +330,16 @@ pending there.
 - The community pack (`q847633684/Vanilla-Expanded-ZH`) is on GitHub with a
   1.6 `DefInjected/VFEPirates.WarcasketDef/VFEPirates.WarcasketDef.xml`; its
   shared 7th-generation paragraph carries a `——` to reflow into `，`.
+- **Write blood in vanilla's plain words; the mainland review rules do not
+  reach a mod.** The official Chinese names blood, blood loss, bloodfeeding
+  and hemogen outright (失血 13, 汲血 60 and 血原质 74 values in Core and
+  Biotech, comments stripped; `BloodLoss.label` 失血, `Bloodfeed.label` 汲血,
+  `Hemogen.label` 血原质). The well-known recoloring or removal of blood in
+  games for China comes from the licensing review of games published in
+  mainland China, which, as researched for Hemophage Warcasket's pass on
+  2026-11-22 (not legal advice), covers neither the game's international
+  Steam release nor a Workshop mod's text. A mod therefore follows the
+  official terms and never euphemizes them.
 
 ## Excluded from this reference (mod-specific, not consolidated here)
 
@@ -413,3 +442,8 @@ settings tooltips and Workshop prose are the slots to read.
     - 一个 / 一名 before every count noun as an English article: vanilla
       opens item descriptions with 一套 / 一种 once (一套标准动力装甲),
       not on every noun.
+12. **Compounds that reparse across a word boundary.** 血原质量 ("amount of
+    hemogen") reads as 血原 + 质量 ("hemogen quality"); vanilla writes
+    血原质储量 (`BloodTransfusion.description`, `AutoTakeHemogenDesc`) and has
+    no 血原质量 anywhere. Read a new compound for a second split before
+    shipping it (Hemophage Warcasket, 2026-11-22).

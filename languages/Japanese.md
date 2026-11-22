@@ -225,6 +225,22 @@ family and are safe defaults for new work.
 | Blue / Green / Pink | 青 / 緑 / ピンク | | Core Keyed `Blue`, `Green`; no `Pink` key, `Hair_Pink.label` (ピンク色の髪) |
 | "X in the bloodstream." (drug hediff opener) | 血中にXが浸透しています. | | Core `GoJuiceHigh.description`, `WakeUpHigh.description` |
 
+### Hemogen, sanguophage and quest vocabulary (Biotech; Hemophage Warcasket, 2026-11-22)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| hemogen / hemogenic / sanguophage | ヘモゲン / ヘモゲニック / サングオファージ | | Biotech `Hemogen.label`, `Hemogenic.label`, `Sanguophage.label` (XenotypeDef, PawnKindDef) |
+| draw hemogen out (neutral) / bloodfeed | 抽出 / 吸血 | 吸血 for a drain that is not a bite | Biotech `ExtractHemogenPack.label` `ヘモゲンパック抽出`, `Bloodfeeder.description` `ヘモゲンを抽出できる口蓋の器官`; `Bloodfeed.label` 吸血 is the bloodfeeder gene's, and its description takes the hemogen in with `摂取` (`ヘモゲンを直接摂取します`), vanilla's general word for ingesting (`ChemicalDependency.description`) |
+| thrall / deathrest | しもべ / 死眠 (hediff 死眠中) | | Biotech `SanguophageThrall.label`, `Deathrest.label` |
+| hemogen craving / base hemogen gain | ヘモゲンの渇望 / 基本ヘモゲン上昇量 | | Biotech `HemogenCraving.label`, Keyed `AbilityHemogenGain` |
+| pyrophobia / fire terror / panic-fleeing fire | 炎恐怖症 (gene) / 炎の恐れ (mental break) / 炎でパニックになり逃げ出した (mental state) | | Biotech `FireTerror.label` on the GeneDef and the MentalBreakDef, `PanicFleeFire.label` |
+| UV sensitivity (mild / intense) | 軽度の紫外線アレルギー / 重度の紫外線アレルギー | | Biotech `UVSensitivity_Mild.label`, `UVSensitivity_Intense.label` |
+| crashed shuttle | 故障したシャトル (letter label), 墜落したシャトル | | Biotech `sanguophageShuttleCrashedLetterLabel`, Core `ShuttleCrashed.label` |
+| rumor frame | 〜と考える人もいます / 〜と信じている人もいます | | Biotech `Sanguophage.description` (XenotypeDef), its closing paragraph on what people say of sanguophages |
+| blood pumping / blood loss / limbs / blood (filth) | 心機能 / 失血 / 手足 / 血のり | | Core `BloodPumping.label` (PawnCapacityDef), `BloodLoss.label`, `ProstheticSurgeon0.description` (他人の手足), `Filth_Blood.label` |
+| intellectual (work tag) / will kill (cursor) | 研究 / 死亡する | 知的作業 | Core Keyed `WorkTagIntellectual`, Biotech Keyed `WillKill` |
+| hour (short suffix) | 時 | | Core Keyed `LetterHour`; vanilla uses it for clock times (`DateReadout`) and short durations alike (`LetterWithTimeout`), so a mod's duration wants `{0}時間` (`PeriodHours`) |
+
 ## Grounded common vocabulary, VFE Pirates warcasket domain (coined in Shipcracker Warcasket's 2026-09-26 pass, extended by Toxin Warcasket's 2026-10-13 and 2026-10-22 passes; 2026-10-28)
 
 VFE Pirates ships English only, and no community Japanese translation could

@@ -69,15 +69,19 @@ throughout (`le [attack_noun]` renders "l'assaut", `dégâts de {1}` renders
   injected value's first letter is unknown, at the cost of the quote marks
   themselves.
 
-**Where `PostProcessed` actually runs (decompile-verified on 1.6.4871,
-Shipcracker Warcasket's 2026-09-26 pass; this supersedes the two earlier,
-contradictory timing notes).** The assembly has exactly one call site for
-`LanguageWorker.PostProcessed` outside the article helpers:
-`GrammarResolverSimple.Formatted`, which calls it on the *resolved* string
-after `TryResolveInner` has substituted the arguments. There is no load-time
-call: `DefInjectionPackage.ProcessedTranslation` only turns `\n` into a
-newline, and a bare `"key".Translate()` returns the stored value untouched.
-Two consequences:
+**Where `PostProcessed` actually runs (decompile-verified 2026-11-22 on
+1.7.5014, Hemophage Warcasket's pass; this corrects Shipcracker Warcasket's
+2026-09-26 reading on 1.6.4871, which found one call site and superseded two
+earlier timing notes).** Outside the article helpers the assembly calls
+`LanguageWorker.PostProcessed` in two places: `GrammarResolverSimple.Formatted`,
+on the *resolved* string after `TryResolveInner` has substituted the
+arguments, and `GrammarResolver.Resolve`, on a rule pack's output after its
+`lookup`/`replace` functions resolve. So rule-pack text (combat log lines,
+tales, generated names, quest text) is elided and contracted like formatted
+Keyed text, and a `de [X_definite]` in a rule pack collapses `de le` the
+same way. There is no load-time call: `DefInjectionPackage.ProcessedTranslation`
+only turns `\n` into a newline, and a bare `"key".Translate()` returns the
+stored value untouched. Two consequences:
 
 - **DefInjected def fields are never elided by the worker.** A `label`,
   `description` or comp string is shown to the player exactly as written,
@@ -100,6 +104,10 @@ Two consequences:
 `[X_definite]`/`[X_indefinite]` are otherwise reliable even in a plain Keyed
 string. `Pluralize` knows `-al`→`-aux`, `-au`/`-eu`→`+x`, leaves
 `s`/`x`/`z` alone and otherwise appends `s` to the whole string; it never
+reads its `count` argument, so `Pluralize(label, 1)` returns the plural and a
+string printing "1 composants" needs the mod to pass the bare label below two
+(decompile-verified 2026-11-22 on 1.7.5014; every other worker returns the
+label unchanged under two). It never
 consults the `plural` lookup table (decompile-verified 2026-10-11), so a
 mod-shipped `WordInfo/plural.txt` is dead in French and a multi-word noun in
 a `{X_plural}` slot (a `chargeNoun`) pluralizes on its last word: give such
@@ -117,8 +125,13 @@ Russian rely on has nothing to read here and is simply unusable.
 word is absent from it.** Checked against `Core/WordInfo/Gender/`: common
 nouns like `arme`, `qualité`, `trait`, `recherche`, `relique`, `épée`,
 `marteau`, `mémoire` are **absent**; only a handful (`noyau`, `schéma`,
-`atelier`, `composant`) are present, all Male. So `[X_definite]`/an
-article-agreement on any noun not already in that small vanilla table
+`atelier`, `composant`) are present, all Male. The table is built from def
+labels, so it does list the `BodyPartDef` labels (`bras`, `pied`, `doigt`
+Male; `jambe`, `main`, `tête` Female; the sided body labels such as
+`jambe gauche` too; checked 2026-11-22), and
+`[recipient_part0_definite]` in a combat rule gets the right article for a
+vanilla part; one slip is `orteil`, listed Female. So `[X_definite]`/an
+article-agreement on any noun not already in that vanilla table
 defaults silently to masculine. The reliable fix is the same one Spanish and
 German need: restructure so a controlled, invariant head noun carries the
 grammar instead of the unknown injected one.
@@ -343,6 +356,25 @@ alternative and why.
 | colour option labels | bleu / vert; no Core `Pink`, `rose` is plain French | | Core Keyed `Blue`, `Green` |
 | Enabled / Disabled (Keyed) | Activé / Désactivé | | Core Keyed `Enabled`, `Disabled` |
 
+### Hemogen, sanguophage and quest vocabulary (Biotech; Hemophage Warcasket, 2026-11-22)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| hemogen / hemogenic / sanguophage | hémogène / hémogénique / sanguophage | | Biotech `Hemogen.label` (GeneCategoryDef), `Hemogenic.label`, `Sanguophage.label` (XenotypeDef, PawnKindDef) |
+| hemogen's gender | masculine where it shows (`hémogène amplifié`, `un hémogène`); prefer a frame with no agreement (`l'hémogène`, `d'hémogène`) | | Biotech `HemogenAmplified.label`, `Longjump.description`; vanilla is not settled, since `Hemogenic.resourceDescription` writes `L'hémogène peut être augmentée` |
+| N hemogen (after a number) | `{0} hémogène`, uninflected | | Biotech Keyed `CannotWakeNotEnoughHemogen` `au moins {0} hémogène`; `HemogenDrain.description` pluralizes (`8 hémogènes supplémentaires`), but the Keyed slot is the analog for a formatted count |
+| hemogen craving / hemogen drain / base hemogen gain | besoin d'hémogène / drain hémogénique / Gain d'hémogène de base | | Biotech `HemogenCraving.label` (HediffDef), `HemogenDrain.label`, Keyed `AbilityHemogenGain` |
+| deathrest | torpeur on the gene, repos de la mort on the hediff, need, research and concept | | Biotech `Deathrest.label` per def type; match the def the string points at |
+| bloodfeed / bloodfeeder | alimentation sanguine / suceur de sang | | Biotech `Bloodfeed.label` (ability and prisoner mode), `Bloodfeeder.label` |
+| sanguophage master / thrall | maître sanguophage / serviteur | | Biotech `Script_SanguophageShip` letters and description, `SanguophageThrall.label` |
+| crashed shuttle | Navette écrasée (letter label), navette écrasée | | Biotech `sanguophageShuttleCrashedLetterLabel`, Core `ShuttleCrashed.label` |
+| sanguophage meeting (quest name) | generated as `[meetNoun] [meetAdjective]`, e.g. réunion sanguophage, assemblée sanguinaire | | Biotech `SanguophageMeetingHost.questNameRules`; there is no fixed label to cite |
+| pyrophobia / panic-fleeing fire | pyrophobie (gene and mental break alike) / panique face au feu | | Biotech `FireTerror.label` on both the GeneDef and the MentalBreakDef, `PanicFleeFire.label` |
+| UV sensitivity (mild / intense) | sensibilité légère aux UV / sensibilité intense aux UV | | Biotech `UVSensitivity_Mild.label`, `UVSensitivity_Intense.label` |
+| blood pumping / blood loss / bleeding rate | pompage du sang / perte de sang / Niveau d'hémorragie | | Core `BloodPumping.label` (PawnCapacityDef), `BloodLoss.label`, Keyed `BleedingRate` |
+| intellectual (work tag) / mood | travaux intellectuels / humeur | | Core Keyed `WorkTagIntellectual`, `Mood.label` |
+| will kill (targeting cursor) | Va tuer | | Biotech Keyed `WillKill` |
+
 ## Grounded common vocabulary, VFE Pirates warcasket domain (coined in Shipcracker Warcasket's 2026-09-26 pass, extended by Toxin Warcasket's 2026-10-13 and 2026-10-22 passes; 2026-10-28)
 
 VFE Pirates ships English only, and no community French translation survives
@@ -392,10 +424,10 @@ next pass.
 ## Pitfalls and lessons
 
 - **Never write `de [X_definite]`** (or any elidable particle directly before
-  an injected symbol) — `de le` collapses to `de`, not `du`, and elision does
-  not fire across a placeholder anyway (see the resolved timing conflict
-  above). Restructure so the entity is a subject, or use `par [X_definite]`,
-  which never contracts.
+  an injected symbol) — `de le` collapses to `de`, not `du`, in Keyed and
+  rule-pack text alike, since the worker runs on the substituted string
+  (see the timing paragraph above). Restructure so the entity is a subject,
+  or use `par [X_definite]`, which never contracts.
 - **`h`-initial nouns are a silent hazard**: the worker's `IsVowel` includes
   `h` (and `æ`/`œ`), so it cannot distinguish *h muet* from *h aspiré* and
   elides both alike. Check which kind of `h` a noun has before placing an
