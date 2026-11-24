@@ -34,6 +34,11 @@ joined by a hard-coded ASCII `", "`, so three items read `A, B和C`.
   runs and only merges repeated spaces — no particle insertion, no elision,
   no contraction rewriting. zh's translation difficulty is entirely about
   terminology and register choice, never about engine mechanics.
+- **`{X_possessive}` already carries its 的** (Xenogerm Trader Stock,
+  2026-11-25). Core `Keyed/Grammar.xml` sets `Prohis`=`他的`, `Proher`=`她的`,
+  `Proits`=`它的`, so write `{PAWN_possessive}子女`, as Core backstories do
+  (`在[PAWN_possessive]闪耀世界家乡`). `{PAWN_possessive}的子女` prints 他的的子女.
+  `{PAWN_nameDef}` and `{PAWN_pronoun}` carry none and take a written 的.
 
 ## Style and corpus findings
 

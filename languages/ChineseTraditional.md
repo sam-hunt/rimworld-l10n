@@ -67,6 +67,11 @@ never appears; decompile-verified on 1.7). Joiner: Core `ToCommaListAnd` = `{0}�
   neither Chinese worker type exists at all.)
 - zh-Hant translation difficulty is entirely terminology and register, never
   engine mechanics.
+- **`{X_possessive}` already carries its 的** (Xenogerm Trader Stock,
+  2026-11-25). Core `Keyed/Grammar.xml` sets `Prohis`=`他的`, `Proher`=`她的`,
+  `Proits`=`它的`, so write `{PAWN_possessive}後代`, as Biotech does
+  (`{PAWN_possessive}基因`). `{PAWN_possessive}的後代` prints 他的的後代.
+  `{PAWN_nameDef}` and `{PAWN_pronoun}` carry none and take a written 的.
 
 ## Style and corpus findings (measured 2026-08-19 over Core+Royalty+Odyssey values, comments stripped)
 
