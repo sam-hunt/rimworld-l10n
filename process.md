@@ -117,7 +117,11 @@ English is always the source of truth; every other language derives from it.
   the next update pass sees the delta.
 - Formatting: UTF-8 without BOM, LF endings, 2-space indent, final newline,
   root element `<LanguageData>`.
-- Placeholders (`{0}`, `{1}`, named args) must match English exactly per key.
+- Placeholders (`{0}`, `{1}`, named args) must match English exactly per key,
+  with one allowance: a sub-symbol of a named argument (`{PAWN_possessive}`)
+  may be dropped while another placeholder of the same argument
+  (`{PAWN_nameDef}`) remains, for the languages whose file says to write it
+  literally. Adding a placeholder the English lacks is always an error.
   Translator comments above placeholdered English keys explain what gets
   injected so the phrasing around them can be planned before translating.
   Treat a `{0}` fed by a def label as singular (the mod never pluralizes it;

@@ -42,7 +42,9 @@
 # Checks per non-English language:
 #   Keyed:       missing/extra keys, argument-placeholder mismatches, stale EN
 #                comments (grammar constructs like {PAWN_gender ? a : b : c} are
-#                language-specific and deliberately not compared - see below)
+#                language-specific and deliberately not compared, and a
+#                {PAWN_possessive} may be dropped while another {PAWN_...}
+#                placeholder remains - see below)
 #   DefInjected: folder names are sidecar def types, every key is a legal
 #                injection point (directly, via the sidecar's normalized
 #                alias, or as element N of a collection entry), placeholder
@@ -229,6 +231,31 @@ def placeholders(text):
     return set(PLACEHOLDER_RE.findall(REWRITE_CONSTRUCT_RE.sub("", text)))
 
 
+# The call site supplies ARGUMENTS, not placeholders: {PAWN_nameDef},
+# {PAWN_possessive} and {PAWN_pronoun} are three sub-symbols of the one
+# argument named PAWN (decompile-verified, Verse.GrammarResolverSimple: the
+# first "_" splits the argument label from the sub-symbol). Some languages
+# cannot use every sub-symbol English does. French and Brazilian Portuguese
+# must write a possessive literally (languages/French.md and
+# PortugueseBrazilian.md have why), so their correct translation carries
+# fewer placeholders than the English.
+#
+# A translation may therefore DROP a sub-symbol as long as every English
+# argument is still referenced by some placeholder the English also uses.
+# Inventing one stays an error: a sub-symbol the English never uses is as
+# likely a typo as a deliberate swap, and an unknown one prints raw in game.
+def placeholder_argument(placeholder):
+    return placeholder[1:-1].strip().split("_", 1)[0]
+
+
+def placeholders_mismatch(text, en_text):
+    got, exp = placeholders(text), placeholders(en_text)
+    if got == exp:
+        return False
+    return not (got < exp and {placeholder_argument(p) for p in got}
+                == {placeholder_argument(p) for p in exp})
+
+
 # A full-list translation replaces a whole collection, so its EN comment
 # quotes the whole English list. Two conventions exist across the consuming
 # repos: li form (one <li>...</li> per element, usually multi-line — quest
@@ -261,7 +288,7 @@ def check_full_list(key, text, en, en_list, full_list_allowed, path, report):
     # same exact comparison an indexed translation would.
     if not full_list_allowed and len(text) == len(en_list):
         for i, (got, exp) in enumerate(zip(text, en_list)):
-            if placeholders(got) != placeholders(exp):
+            if placeholders_mismatch(got, exp):
                 report.error(path, f"<{key}.{i}> placeholders "
                                    f"{sorted(placeholders(got))} != English "
                                    f"{sorted(placeholders(exp))}")
@@ -1127,7 +1154,7 @@ def check_language(lang_dirs, english_keyed, sidecar, def_roots, report,
         en_text = english_keyed[key][0]
         check_translation_dash(lang, key, text, en_text, path, report)
         if isinstance(text, str) and isinstance(en_text, str):
-            if placeholders(text) != placeholders(en_text):
+            if placeholders_mismatch(text, en_text):
                 report.error(path, f"<{key}> placeholders {sorted(placeholders(text))} "
                                    f"!= English {sorted(placeholders(en_text))}")
         elif isinstance(text, list) and isinstance(en_text, str) \
@@ -1216,7 +1243,7 @@ def check_language(lang_dirs, english_keyed, sidecar, def_roots, report,
                     found.setdefault(def_type, set()).add(canonical)
                     en_text = entry["english"]
                 if isinstance(text, str) and en_text is not None:
-                    if placeholders(text) != placeholders(en_text):
+                    if placeholders_mismatch(text, en_text):
                         report.error(path, f"<{key}> placeholders {sorted(placeholders(text))} "
                                            f"!= English {sorted(placeholders(en_text))}")
                 check_translation_dash(lang, key, text,

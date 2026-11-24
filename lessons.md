@@ -490,7 +490,7 @@ name-grammar noun for any mod that adds name generation.
   resolve off the label's last syllable, since `ReplaceJosa` reads the
   character directly before the marker (decompile-verified on 1.7.5014); a
   marker straight after the digit is the digit trap in `languages/Korean.md`.
-- **The checker's exact placeholder parity can force a pronoun token that
+- **The checker's placeholder parity can force a pronoun token that
   vanilla's parallel string avoids** (Hemophage Warcasket, 2026-11-22). An
   English key with `{PAWN_objective}` needs that token in every translation,
   yet Biotech's `WarningPawnWillDieFromBloodfeeding` ("... will kill
@@ -504,8 +504,13 @@ name-grammar noun for any mod that adds name generation.
   {PAWN_objective}`), where a genderless pawn reads `ele(a)`; ru
   `ему`/`ей`/`ему`, a dative (`будет стоить {PAWN_objective} жизни`); ja
   `彼を`/`彼女を`/`この人物を`, which carry their を (`{PAWN_objective}殺す`);
-  de `ihn`/`sie`/`es`, a plain accusative. Phrase around the token; the
-  checker and the English stay as they are.
+  de `ihn`/`sie`/`es`, a plain accusative. Phrase around the token when it
+  is the key's only placeholder for that argument. Since 2026-11-25
+  (Xenogerm Trader Stock) the checker lets a translation drop a sub-symbol
+  while another placeholder of the same argument remains, which is how fr
+  and pt-BR write a literal possessive beside `{PAWN_nameDef}` where the
+  English has `{PAWN_possessive}`. Swapping in a sub-symbol the English
+  lacks is still an error.
 - **No vanilla language has a player-facing word for "threat points"**
   (tar-checked 2026-11-22 in all nine). The one def that names them,
   `HistoryAutoRecorderDef` `ThreatPoints`, carries the English joke label

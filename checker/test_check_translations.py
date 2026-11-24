@@ -636,6 +636,59 @@ def keyed_file(entries):
     return "\n".join(lines + ["</LanguageData>", ""])
 
 
+class PlaceholderTest(unittest.TestCase):
+    # The contract is the argument, not the sub-symbol: a language may drop
+    # {PAWN_possessive} while {PAWN_nameDef} remains, never invent one.
+    ENGLISH = "{PAWN_nameDef} lost {PAWN_possessive} hat on day {0}."
+
+    def errors(self, french):
+        files = {
+            "LoadFolders.xml": load_folders_xml(),
+            "1.6/Defs/Things.xml": DEFS,
+            KEYED_PATH: keyed_file([("FX_Hat", self.ENGLISH)]),
+            "Scripts/expected-injections.json": {
+                "meta": {"gameBuild": "1.6.test", "activeDlcs": ["Core"],
+                         "activeMods": BASE_MODS},
+                "defInjections": {"ThingDef": BASE_ENTRIES}},
+            "1.6/Languages/French/Keyed/Fixture.xml":
+                "\n".join(['<?xml version="1.0" encoding="utf-8"?>',
+                           "<LanguageData>", f"  <!-- EN: {self.ENGLISH} -->",
+                           f"  <FX_Hat>{french}</FX_Hat>",
+                           "</LanguageData>", ""]),
+            "1.6/Languages/French/DefInjected/ThingDef/Things.xml":
+                language_file(MAIN_FRENCH),
+        }
+        fx = Fixture(files)
+        self.addCleanup(fx.close)
+        code, out = fx.run()
+        return code, [l for l in out.splitlines() if "placeholders" in l]
+
+    def test_exact_match_passes(self):
+        code, lines = self.errors(
+            "{PAWN_nameDef} a perdu {PAWN_possessive} chapeau le jour {0}.")
+        self.assertEqual((code, lines), (0, []))
+
+    def test_dropping_a_sub_symbol_of_a_kept_argument_passes(self):
+        code, lines = self.errors(
+            "{PAWN_nameDef} a perdu son chapeau le jour {0}.")
+        self.assertEqual((code, lines), (0, []))
+
+    def test_dropping_a_whole_argument_fails(self):
+        for french in ("{PAWN_nameDef} a perdu {PAWN_possessive} chapeau.",
+                       "Chapeau perdu le jour {0}."):
+            code, lines = self.errors(french)
+            self.assertEqual(code, 1, french)
+            self.assertEqual(len(lines), 1, lines)
+            self.assertIn("<FX_Hat> placeholders", lines[0])
+
+    def test_inventing_a_sub_symbol_fails(self):
+        code, lines = self.errors(
+            "{PAWN_nameDef} a perdu le chapeau de {PAWN_objective} le jour {0}.")
+        self.assertEqual(code, 1)
+        self.assertEqual(len(lines), 1, lines)
+        self.assertIn("'{PAWN_objective}'", lines[0])
+
+
 class PlayerTextTest(unittest.TestCase):
     # The mechanical tells of languages/English.md § 2, as warnings only:
     # CI's non-strict run stays green, the release skill's --strict run fails.
