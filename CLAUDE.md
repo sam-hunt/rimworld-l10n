@@ -9,7 +9,7 @@ this repository.
 of RimWorld mods (BetterTradersGuild, UniqueWeaponsUnbound,
 UniqueMeleeWeapons, PersonaWeaponsUnbound, XenogermTraderStock,
 ArchotechAndroidHardware, ArchotechThumb, BionicThumbGuild,
-LocalMineralScanner, MindTheBump, SanguophageLair, and the warcasket set:
+LocalMineralScanner, MindTheBump, SanguophageLords, and the warcasket set:
 ShipcrackerWarcasket, ToxinWarcasket, MedicWarcasket, OverlordWarcasket).
 Every consuming mod repo pins this repo as its `l10n/` git submodule;
 `tools/consumer-status.sh` discovers them by their `.gitmodules`, so this
