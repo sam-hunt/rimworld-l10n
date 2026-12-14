@@ -274,6 +274,16 @@ strings unless noted):
 | intellectual (work tag) / will kill (cursor) | intelectual / Matará | | Core Keyed `WorkTagIntellectual`, Biotech Keyed `WillKill` |
 | a damaged body part in a combat rule | `[recipient_part0_definite]` is safe for vanilla parts | | Core `WordInfo/Gender` lists the limbs and head, sided custom labels included (`pierna izquierda`, `mano derecha` Female; `brazo izquierdo` Male), so the worker's `el`/`la` agrees |
 
+### Workshop page vocabulary (2026-12-15 review of the family's Workshop pages)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| marine armor | servoarmadura | armadura de marine | Core `Apparel_PowerArmor.label`, Odyssey `OdysseyTips.Vacsuits` |
+| vacsuit | traje de vacío | | Odyssey `Apparel_Vacsuit.label` |
+| ally (relation) | aliado (`tus antiguos empleadores como aliados`) | posición aliada | Core Keyed `Ally` |
+| paramedic / cleansweeper / agrihand | paramédico / limpiador / mano agrícola | | Biotech `Mech_*.label` |
+| Safe to add / not safe to remove (page compatibility lines) | Se puede añadir sin riesgo a partidas guardadas existentes / No se puede quitar sin riesgo | Seguro de añadir, Seguro para añadir | no vanilla key: a full clause, since the bare adjective has no subject |
+
 ## Grounded common vocabulary, VFE Pirates warcasket domain (Cito2310 community pack + Core, 2026-10-28)
 
 VFE Pirates ships English only. The terms here are grounded against the
@@ -448,3 +458,19 @@ order (`única arma`); and `tú` drifting to `usted` (vanilla is decisively
 `Al ver que perdía casi tantos cirujanos ..., el programa creó el Médico`
 rather than `El Médico se construyó para ..., después de que el programa
 descubriera que ...`.
+
+**What the 2026-12-15 review of the family's Workshop pages found** (see `workshop.md` for the
+rules that apply to every language):
+
+- **Idioms word for word:** `habitantes vivos` (living inhabitants: alive;
+  `llenos de vida` was meant), `una posición aliada` (allied standing),
+  `Seguro de añadir a ...` in five pages, `actúan de verdad` (do real work).
+- **A false friend among idioms:** `lanzarse al vacío` for "charge into
+  vacuum" is the set phrase for a leap into the void. `cargar hacia el vacío`.
+- **Punctuation:** a bullet that lost its closing mark, and an exclamation
+  with no opening `¡`.
+- **Two nouns for one thing** in adjacent sentences (`inventario comercial`,
+  then `existencias comerciales`), and a plural pronoun (`atacarlos`) for the
+  singular `gremio`.
+- An added fact: `comerciantes orbitales de productos exóticos` where English
+  says only exotic goods traders.

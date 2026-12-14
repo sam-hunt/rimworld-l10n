@@ -241,6 +241,17 @@ family and are safe defaults for new work.
 | intellectual (work tag) / will kill (cursor) | 研究 / 死亡する | 知的作業 | Core Keyed `WorkTagIntellectual`, Biotech Keyed `WillKill` |
 | hour (short suffix) | 時 | | Core Keyed `LetterHour`; vanilla uses it for clock times (`DateReadout`) and short durations alike (`LetterWithTimeout`), so a mod's duration wants `{0}時間` (`PeriodHours`) |
 
+### Workshop page vocabulary (2026-12-15 review of the family's Workshop pages)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| faction | 派閥 | ファクション | Core Keyed `Faction`; 202 hits for 派閥 across the tars, none for ファクション |
+| persona weapon | ペルソナ武器 | パーソナ武器 | Core `WeaponsMeleeBladelink.label` |
+| industrial (tech level, era) | 産業革命 / 産業革命期 | 産業時代 | Core Keyed `TechLevel_Industrial` |
+| vacsuit | 真空スーツ | | Odyssey `Apparel_Vacsuit.label` |
+| settlement (any faction's) | 入植地 | 集落 | Core `Settlement.label`, Odyssey `SpaceSettlement.label` (軌道上の入植地) |
+| paramedic / cleansweeper / agrihand | パラメディック / クリーンスイーパー / アグリハンド | | Biotech `Mech_*.label` |
+
 ## Grounded common vocabulary, VFE Pirates warcasket domain (coined in Shipcracker Warcasket's 2026-09-26 pass, extended by Toxin Warcasket's 2026-10-13 and 2026-10-22 passes; 2026-10-28)
 
 VFE Pirates ships English only, and no community Japanese translation could
@@ -412,3 +423,18 @@ Workshop prose are the slots to read.
     - a head-final sentence rebuilt in English order, the main clause first
       and a `〜ため` or `〜ので` reason trailing after it: vanilla puts the
       reason first (`〜ため,…`, 54.5).
+
+**What the 2026-12-15 review of the family's Workshop pages found** (see `workshop.md` for the
+rules that apply to every language):
+
+- **Idioms word for word:** `生きた住人` (living inhabitants: alive;
+  `生き生きと暮らす住人`), `存在感を拡張します` (expands their presence),
+  `意味のあるコスト` (meaningful cost: `無視できないコスト`), `代わりに` for
+  "for a fair cost" (implies a trade-off English does not state).
+- **Stacked modifiers attach to the first noun:** `コンパクトなポーンが操作する
+  スキャナー` is a scanner run by a compact pawn. Put the clause first:
+  `ポーンが操作するコンパクトなスキャナー`.
+- **A gloss English does not have:** `経歴「船の破壊工作員」(Shipcracker)`.
+- **Open:** the family ships both `Mod 設定` and `MOD設定`, each page matching
+  its own mod's Keyed, and PersonaWeaponsUnbound's page ends sentences with
+  `。` against the ASCII practice recorded above. Settle both at the next pass.

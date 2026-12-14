@@ -216,6 +216,16 @@ strings unless noted):
 | torn off (injury destroyed label) / intellectual (work tag) / will kill (cursor) | оторвано / Умственная работа / Убьёт | | Core `Scratch.injuryProps.destroyedLabel`, Keyed `WorkTagIntellectual`, Biotech Keyed `WillKill` |
 | the player's colony | поселение | колония | Core Keyed has 115 values with `поселени-` and none with `колони-`, Biotech Keyed 15 and none, and the crashed shuttle quest's `assaultBeginLetterText` says `начали штурм поселения`; DefInjected keeps `колония` for colonies in the lore sense (backstories, `Yttakin.description`). Medic Warcasket's shipped Keyed (`MDWC_SectionStrangerDesc`, `MDWC_StrangerResearchDesc`) writes `колония` and follows at its next pass |
 
+### Workshop page vocabulary (2026-12-15 review of the family's Workshop pages)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| mod settings | настройки мода | параметры мода | Core Keyed `ModOptions` (Настройки мода), `ModSettings` |
+| crafting job, work order | работа | задание | `задание` is the quest word (Core Keyed `Quest`, `LetterQuestFailedLabel`); two pages told players each trait change is a quest |
+| vacsuit | скафандр | | Odyssey `Apparel_Vacsuit.label` |
+| paramedic / cleansweeper / agrihand | медицинский дрон / дрон-уборщик / агродрон | | Biotech `Mech_*.label` |
+| Not safe to remove (page compatibility line) | Мод небезопасно удалять, пока ... | Удалять небезопасно | no vanilla key: the bare infinitive has nothing to remove |
+
 ## Grounded common vocabulary, VFE Pirates warcasket domain (OneCodeUnit/VanillaRussianExpanded pack + Core, 2026-10-28)
 
 VFE Pirates ships English only. The community Russian translation of it,
@@ -383,3 +393,20 @@ prose are the slots to read.
     system name the player never sees labelled. Vanilla names what is
     on screen: the item's label, `вкладка «Работа»`, `шкала`, and a trait as
     `черта «{TRAITLABEL}»` (Core `TraitLabelWithDesc`).
+
+**What the 2026-12-15 review of the family's Workshop pages found** (see `workshop.md` for the
+rules that apply to every language):
+
+- **Idioms word for word:** `живыми обитателями` (living inhabitants: alive),
+  `расширяет их присутствие` (expands their presence, with plural `их` for
+  the singular `гильдия`), `Многократно используемые части` (reusable parts).
+- **A phrase that parses wrong:** `генерацию карты для штурма BTG` reads as
+  "for storming BTG", and `на карте мира на челноке` doubles the preposition.
+- **Loose pronouns in FAQ questions:** `Как её получить?`, `Чем она
+  отличается`, `Не ломает ли она баланс?`, `напасть на них`. Name the armour,
+  the mod or the guild.
+- **`персонаж` for a pawn** (game-meta word; vanilla says `человек` or
+  `поселенец`).
+- **Byte budget:** Cyrillic pages sit closest to the limit, so a sentence
+  added to `English.txt` needs a trim elsewhere in the Russian page. The
+  UniqueMeleeWeapons page stood at 7974 body bytes after this review.

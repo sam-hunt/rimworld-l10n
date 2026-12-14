@@ -375,6 +375,17 @@ alternative and why.
 | intellectual (work tag) / mood | travaux intellectuels / humeur | | Core Keyed `WorkTagIntellectual`, `Mood.label` |
 | will kill (targeting cursor) | Va tuer | | Biotech Keyed `WillKill` |
 
+### Workshop page vocabulary (2026-12-15 review of the family's Workshop pages)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| persona weapon | arme intelligente (labels add conscient / consciente) | arme liée à l'âme, lien de lame | Core `WeaponsMeleeBladelink.label` (armes intelligentes), Royalty `MeleeWeapon_MonoSwordBladelink.label` |
+| Empire traders | commerçants impériaux | marchands de l'empire | Royalty `Empire_Common_Trader.labelPlural` |
+| mental break | crise mentale | effondrement mental | Core Keyed `BookMentalBreak` |
+| vacsuit | combinaison pressurisée | | Odyssey `Apparel_Vacsuit.label` |
+| ally (relation) | allié / alliée (`vos anciens employeurs pour alliés`) | relations alliées | Core Keyed `Ally` |
+| paramedic / cleansweeper / agrihand | médiktoïde / nettoïde / agritoïde | | Biotech `Mech_*.label` |
+
 ## Grounded common vocabulary, VFE Pirates warcasket domain (coined in Shipcracker Warcasket's 2026-09-26 pass, extended by Toxin Warcasket's 2026-10-13 and 2026-10-22 passes; 2026-10-28)
 
 VFE Pirates ships English only, and no community French translation survives
@@ -574,3 +585,20 @@ the subject the French reader expects: `Comme il perdait presque autant de
 chirurgiens que de soldats ..., il a conçu le modèle médecin pour ...` rather
 than `Le Médecin a été construit pour ..., après que le programme a découvert
 que ...`.
+
+**What the 2026-12-15 review of the family's Workshop pages found** (see `workshop.md` for the
+rules that apply to every language):
+
+- **Idioms word for word:** `habitants vivants` (living inhabitants: alive;
+  `pleins de vie` was meant), `des relations alliées` (allied standing),
+  `Prévisualisez quel commerçant` (Preview which), `fabricable en matériau`
+  (stuffable: `dans le matériau de votre choix`), `mod jumeau` where the
+  family says `mod frère`.
+- **Loose pronouns:** `Comment l'obtenir ?` opening an FAQ entry, `soudez-le`
+  landing on the research project named just before, `Il ajoute` after a
+  question that began `Cela`. Name the set or the mod.
+- **A modifier on the wrong word:** `quel commerçant est amarré depuis la
+  carte du monde`.
+- **Overclaims:** `Anéantissez` for cripple, `Le retrait d'une partie en
+  cours n'est pas sûr` (reads as removing the save).
+- An English Oxford comma kept as `, et`.

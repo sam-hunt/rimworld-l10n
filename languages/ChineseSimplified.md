@@ -141,7 +141,7 @@ mod builds on (BTG, 2026-08-09):
 | Off / On / default / Default: on (settings) | 关 / 开 / 默认 / 默认：启用 | | Core Keyed `Off`, `On`, `Default`, `Enabled`. Where a file also writes `Default: off.`, use the On/Off pair 默认：开 / 默认：关 (Toxin Warcasket, shipped); 默认：启用 is Shipcracker Warcasket's on-by-default flag |
 | settings suffixes (requires Odyssey / default) | （需要奥德赛） / （默认） | | Full-width parens with no leading space, as vanilla 锻造台（燃料）; shipped by Shipcracker and Toxin Warcasket |
 | cooldown | 冷却时间 | | Core Keyed `CooldownTime`; settings label 冷却时间（小时） |
-| Royalty / Odyssey (DLC names) | 皇权 / 奥德赛 | | Core `ExpansionDefs`; ground Biotech's name the same way (Toxin Warcasket's Workshop page leaves it English, its in-game name is 生物技术) |
+| Royalty / Odyssey (DLC names) | 皇权 / 奥德赛 | | Core `ExpansionDefs`; the full set is in the Workshop page table below |
 | Using ability: {0} (VEF `AbilityDef.jobReportString`) | 使用{0}。 | | VEF ships English only; trailing period kept like Core's `JobDef.reportString`s (Shipcracker Warcasket, shipped since 2026-09-26; Toxin Warcasket's abilities too) |
 | on cooldown (a reloadable comp's `cooldownGerund`) | 冷却中 | | Vanilla's default for `CompProperties_ApparelReloadable.cooldownGerund`, which a mod's DefInjected carries whenever the probe lists it (Shipcracker and Toxin Warcasket) |
 
@@ -255,6 +255,18 @@ reinforces market value above.
 | deathrest / blood pumping / blood loss | 死眠 / 血液循环 / 失血 | | Biotech `Deathrest.label`; Core `BloodPumping.label` (PawnCapacityDef), `BloodLoss.label` |
 | intellectual (work tag) / will kill (cursor) | 智识工作 / 将会死亡 | | Core Keyed `WorkTagIntellectual`, Biotech Keyed `WillKill` |
 | servomotors / tear off (combat log) | 伺服马达 / 撕下 | | Core `BionicJaw.description` 一套微型伺服马达; Core `RulePacks_Maneuvers` `destroyed_past`/`destroyed_present` 撕下 |
+
+### Workshop page vocabulary (2026-12-15 review of the family's Workshop pages)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| DLC names | 皇权 / 文化 / 生物技术 / 异象 / 奥德赛 (`奥德赛DLC`, `文化DLC` where the bare word would be ambiguous) | the English names | Core `ExpansionDef` labels. Six pages wrote them in Latin script until this review |
+| unique weapon | 特化武器 | 独特武器 | Odyssey Keyed `UniqueWeapon` (独特武器 is the zh-Hant term) |
+| civilians | 平民 | 公民 | Core prose; 公民 is the Empire's citizen rank (`帝国公民`) |
+| persona weapon (category) | 人格武器 | | Core `WeaponsMeleeBladelink.label`; UniqueMeleeWeapons' page says 绑定武器, unreconciled |
+| vacsuit | 真空服 | | Odyssey `Apparel_Vacsuit.label` |
+| paramedic / cleansweeper / agrihand | 救护机 / 清洁机 / 园艺机 | | Biotech `Mech_*.label` |
+| Safe to add / not safe to remove (page compatibility lines) | 可以放心加入现有存档 / 不能放心移除本模组 | 可安全添加, 不可安全移除 | no vanilla key; plain register. "pawn" in these lines is 有人, not 殖民者 |
 
 ## Grounded common vocabulary, VFE Pirates warcasket domain (q847633684/Vanilla-Expanded-ZH pack + Core, 2026-10-28)
 
@@ -452,3 +464,13 @@ settings tooltips and Workshop prose are the slots to read.
     血原质储量 (`BloodTransfusion.description`, `AutoTakeHemogenDesc`) and has
     no 血原质量 anywhere. Read a new compound for a second split before
     shipping it (Hemophage Warcasket, 2026-11-22).
+
+**What the 2026-12-15 review of the family's Workshop pages found** (see `workshop.md` for the
+rules that apply to every language):
+
+- **Idioms word for word:** `扩展了他们的存在感` (expands their presence),
+  `可安全添加至现有存档` in every page, `能真正发挥作用` (do real work).
+- **Pronouns English needs and Chinese drops or names:** `他们` repeated for
+  an organisation, `可它们太稀有了！` opening an FAQ question.
+- **ASCII straight quotes in prose** where the quoting rule above asks for
+  curly ones (UniqueMeleeWeapons).

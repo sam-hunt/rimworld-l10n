@@ -188,7 +188,7 @@ strings unless noted):
 | chemfuel / plasteel / uranium | 화학연료 / 플라스틸 / 우라늄 | | Core / Odyssey labels |
 | Off (slider value at 0) / on (toggle) | 없음 / 켜짐 | 끄기 | Core Keyed `None` = `없음`; Core `Off` = `끄기` is a toggle verb and reads wrong as a value |
 | cooldown (slider caption) / radius | 재사용 대기 / 범위 | | Core Keyed `StatsReport_Cooldown` = `재사용 대기시간` with `시간` dropped so the caption does not repeat a `(시간)` unit; `AbilityEffectRadius` = `효과 범위` |
-| Odyssey (DLC name) / (requires Odyssey) | 오디세이 / (오디세이 필요) | | Core `ExpansionDef` `Odyssey.label` = `오디세이`; suffix shape after Core `BlockedByTerrain` (`({0_label} 필요)`) |
+| (requires Odyssey) | (오디세이 필요) | | suffix shape after Core `BlockedByTerrain` (`({0_label} 필요)`); the DLC names are in the Workshop page table below |
 | fuel tank (settings) | 탱크 / 연료 탱크 | | Shipcracker Warcasket's shipped Workshop and settings text (`연료 탱크`); Toxin keeps `탱크` for its gas tank |
 | Using ability: {0} (VEF `AbilityDef.jobReportString`) | {0} 능력 사용 중 | | VEF ships English only; Shipcracker Warcasket's rendering, shipped by Shipcracker and Toxin Warcasket (no trailing period) |
 | on cooldown (a reloadable comp's `cooldownGerund`) | 재사용 대기 중 | | Core Keyed `ShieldOnCooldown` = `재사용 대기 중`; the field is vanilla's `CompProperties_ApparelReloadable.cooldownGerund`, which a mod's DefInjected carries whenever the probe lists it (Shipcracker and Toxin Warcasket) |
@@ -228,6 +228,18 @@ strings unless noted):
 | "rush" (a hediff noun) / "hemo-" (a prefix) | 쇄도 / 헤모 | | Biotech `GlucosoidRush.label` `글루코소이드 쇄도`, `PsychofluidRush.label`; the Bloodfeeding meme's `memeHyphenPrefix` `헤모` |
 | rumor frame | 어떤 사람들은 …라고 생각합니다 / 어떤 사람들은 …다고 믿기도 합니다 | | Biotech `Sanguophage.description` (XenotypeDef), its closing paragraph |
 | hour (short suffix) | 시 | | Core Keyed `LetterHour`; vanilla uses it for clock times (`DateReadout`) and short durations alike (`LetterWithTimeout`), so `{0}시` alone reads as a clock time and a mod's duration writes `{0}시간` (`PeriodHours`) or adds 동안 |
+
+### Workshop page vocabulary (2026-12-15 review of the family's Workshop pages)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| DLC names | 로얄티 / 이데올로기 / 바이오테크 / 아노말리 / 오디세이 (`오디세이 DLC`) | the English names | Core `ExpansionDef` labels; all vowel-final, so 가 / 는 / 를 / 와 |
+| mod | 모드 | MOD | Core Keyed (98 hits for 모드, none for MOD) |
+| unique weapon | 고유 무기 | 유니크 무기 | Odyssey Keyed `UniqueWeapon` |
+| persona weapon | 결속 무기 | 블레이드링크, 개성 결속 무기 | Core `WeaponsMeleeBladelink.label`, Royalty `MeleeWeapon_MonoSwordBladelink.label` (결속 단분자검) |
+| colony ("your colony, your rules") | 정착지 | 콜로니 | Core (218 hits for 정착지, none for 콜로니) |
+| vacsuit | 진공 방호복 | | Odyssey `Apparel_Vacsuit.label` |
+| paramedic / cleansweeper / agrihand | 파라메딕 / 클린스위퍼 / 아그리핸드 | | Biotech `Mech_*.label` |
 
 ## Grounded common vocabulary, VFE Pirates warcasket domain (RimWorldKorea RMK pack + Core, 2026-10-28)
 
@@ -401,3 +413,19 @@ settings tooltips and Workshop prose are the slots to read.
     - `그리고` mid-sentence after a comma to join two conditions (높을수록,
       그리고 …하면): an English "and"; Korean splits the sentence or uses `-고`
       / `-며`.
+
+**What the 2026-12-15 review of the family's Workshop pages found** (see `workshop.md` for the
+rules that apply to every language):
+
+- **Idioms word for word:** `살아있는 주민` (living inhabitants: alive;
+  `생동감 있는 주민`), `존재감을 확장합니다` (expands their presence),
+  `종류를 순환합니다` (cycle through types).
+- **Translationese pronouns:** `그들을 공격하려면`. Korean repeats the noun
+  (`교역 조합을`).
+- **A verb with no object:** `제거하면 안 됩니다` in the "not safe to remove"
+  line of every warcasket page. `모드를 제거하면`.
+- **Josa markers show literally on a Workshop page.** `[weapon name](을)를`
+  is engine syntax and Steam has no josa pass, so reword until no particle
+  touches the placeholder (`[weapon name] 개조가 불가능한 이유`).
+- **An untranslated credit line** (`Hero art by`). The family wording is
+  `메인 일러스트:`.

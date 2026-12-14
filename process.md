@@ -139,7 +139,14 @@ translation. Sources, in order:
    other DLCs are other mods' domains.
 2. `languages/<Language>.md` here, plus the repo's own glossary (lessons
    already learned — apply them).
-3. If a term appears nowhere official, flag it in the PR for native review
+3. For another mod's domain (Vanilla Expanded, Combat Extended), that
+   mod's own shipped translation or an established community language pack,
+   so the text reads like the mod it extends (`lessons.md` lists the known
+   packs and how to fetch them). **Record the source on the row**: the pack
+   or file, the key, and the fetch date. A term whose row says where it came
+   from survives the next review; an unsourced one looks like an invention
+   and gets "corrected" to something vanilla-shaped.
+4. If a term appears nowhere official, flag it in the PR for native review
    rather than inventing silently.
 
 Each repo's skill lists the terms that MUST be grounded before use (the

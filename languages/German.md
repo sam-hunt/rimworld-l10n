@@ -9,7 +9,9 @@ had left open — both weapon/RulePackDef-specific and not carried here), and
 consolidated with Better Traders Guild's (BTG) 2026-08-10 generation pass
 (Core + Odyssey vanilla data), which re-verified the engine mechanics
 against the 1.6 assembly and corrected an earlier family claim (see
-Pitfalls below). No language in this family has had a native review yet.
+Pitfalls below). No language in this family has had a native review yet;
+the one native reaction on record is the 2026-12-15 Workshop comment under
+Generated-text tells.
 RimWorld's language folder is `German` (tar: `German (Deutsch).tar`).
 
 ## Engine mechanics (LanguageWorker)
@@ -237,12 +239,24 @@ strings unless noted):
 | respirator / breathing | Atemgerät / Atmen, Atemleistung | | Odyssey research story "Atemgeräten"; Core `Breathing` = Atmen |
 | sealed (airtight) | luftdicht versiegelt | | Odyssey `GravshipHull.description` "luftdichte Wand" |
 | chemfuel | Sprit | | Core `Chemfuel.label` |
-| mod (noun) | die Mod | | Core Keyed `ModLoadFolder...` "About.xml der Mod" |
+| mod (noun) | die Mod, feminine throughout: `Diese Mod`, `der Mod` (genitive and dative), `einer anderen Mod`, pronoun `sie`, Workshop heading `Über die Mod` | Dieser Mod, den Mod, eines anderen Mods, er, dessen | Core Keyed `ModMustLoadBefore` "Diese Mod muss ...", `ModIncompatibleWithTip`, `Stat_Source_ModReport` "aus der Mod": nine `Diese Mod`, no masculine form. Several of the family's German Workshop pages shipped the masculine until 2026-12-15 |
 | Off / On / When enabled / When disabled (settings) | Aus / an / Wenn aktiviert / Wenn deaktiviert | | Core Keyed `Off`, `On`, `CommandAllowCutDesc` |
 | cooldown / cells | Abklingzeit / Zellen | | Core Keyed `CooldownTime`, `MapSizeDesc` |
 | Odyssey (DLC name) | Odyssey | | Core `ExpansionDef` `Odyssey.label` keeps the English name |
 | Using ability: {0} (VEF `AbilityDef.jobReportString`) | setzt Fähigkeit '{0}' ein. | | VEF ships English only; third-person present like Core's `JobDef.reportString`s, trailing period kept (Shipcracker Warcasket, shipped since 2026-09-26) |
 | on cooldown (a reloadable comp's `cooldownGerund`) | klingt gerade ab | | Vanilla's default for `CompProperties_ApparelReloadable.cooldownGerund`, which a mod's DefInjected carries whenever the probe lists it (Shipcracker Warcasket) |
+| save / saves | Speicherstand / Speicherstände | Spielstand | Core Keyed `SaveGameDataFolder` "Ordner mit Speicherständen", `AutosavesCount`; `Spielstand` has no hit in any de tar, and ten of the family's eleven Workshop pages had it (2026-12-15) |
+| mod settings | Mod-Einstellungen | | Core Keyed `ModSettings` (the main-menu button `ModOptions` is `Mod-Optionen`) |
+| ally / allied (faction relation) | Verbündet / verbündet (`mit ... verbündet`) | "verbündeter Ruf" | Core Keyed `Ally`, `AllyLower`. Ruf is the goodwill number, so "allied standing" is rebuilt around the relation (`seid mit euren ehemaligen Arbeitgebern verbündet`) |
+| DLC / expansion | vanilla prose says Erweiterung; Workshop pages keep the players' word as a neuter compound, `das Odyssey-DLC` | die DLC | Core `Stat_Source_OfficialExpansionReport` "aus der offiziellen Erweiterung", `Anomaly.description` |
+| starting colonists | Startcharaktere | Startkolonisten | Core `ConfigurePawnsMutants.label` (Anzahl Startcharaktere) |
+| inspect pane | Infobereich | Infoleiste | Core `StorageTab.helpText` "oberhalb des Infobereichs unten links" |
+| stat (generic noun) | Statistikwert | | Core Keyed `ScenPart_StatFactor`, `StatFactor.label` (Statistikwert-Faktor) |
+| trade request (the quest, in prose) | Handelsangebot | | Core Keyed `CommandFulfillTradeOffer` (Handelsangebot erfüllen), the `TradeRequest` description "ein spezielles Handelsangebot" |
+| paramedic / cleansweeper / agrihand (worker mechs) | Notfallsanitäter / Putzhelfer / Agrarhelfer | | Biotech `Mech_Paramedic.label`, `Mech_Cleansweeper.label`, `Mech_Agrihand.label`; "worker mechs" is Arbeitsmechs |
+| backstory / downed | Vorgeschichte / liegt am Boden | | Core Keyed `Backstory`, `DownedLower` |
+| neural heat limit and recovery rate | Limit und Rückgangsrate der Neuralhitze | Erholung | Royalty `RoyaltyTips.EltexGear` |
+| map generation / world map / greenhouse | Kartengenerierung / Weltkarte / Gewächshaus | | Core and Odyssey prose (3, 44 and 2 hits) |
 
 ### Medical, tending and ability vocabulary (Core and Odyssey; Medic Warcasket, 2026-11-05)
 
@@ -449,3 +463,43 @@ English possessives rendered with `von` (`die Wunden von TargetA`, 18.5 per
 100k in vanilla, mostly with proper names) where a possessive pronoun or a
 genitive reads natively; formal `Sie` (zero in the whole tar; player prose is
 `du`, 43 per 100k in descriptions, 194 in Keyed).
+
+**What a native reader flagged** (BetterTradersGuild's Workshop page drew a
+"most of the text doesn't make sense" comment from a German speaker on
+2026-12-15; the page was grammatical and its game terms matched vanilla, so
+these are what made correct German read as nonsense, found again across the
+ten sibling pages the same day):
+
+- **A collocation carried over word for word.** `verbündetem Ruf` (allied
+  standing: Ruf is a number, a faction is verbündet), `lebendige Bewohner`
+  (living inhabitants: says they are alive), `Möglich!` (Possibly!),
+  `bestellen das Gewächshaus` (a field is bestellt, a greenhouse is
+  bewirtschaftet), `leisten echte Arbeit` (do real work), `geborenes
+  Mitglied` (born member). Each word is right and the pair is not German.
+- **A phrase attached to the wrong noun.** `verschicken Lieferaufträge per
+  Raumfähre mit Ruf und Silber als Belohnung` reads as jobs sent out by a
+  shuttle that carries the reward; `kostet Chips von den Mech-Bossen` reads
+  as a price paid to the bosses. Give the reward or the source its own verb
+  (`... und belohnen dich mit Ruf und Silber`, `Chips, die Mech-Bosse fallen
+  lassen`).
+- **English "it" and "them" with no German antecedent.** `Wie bekomme ich
+  es?` under a masculine set name, `um sie anzugreifen` opening an FAQ entry,
+  `dessen Vakuumregeln` pointing back at a mod. Name the thing: `das Set`,
+  `die Händlergilde`, `die Vakuumregeln der Mod`.
+- **The mod's English initialism.** `die BTG-eigene Kartengenerierung` on a
+  page titled `Bessere Händlergilde`: the German title never introduces the
+  letters. Write `diese Mod`. Other mods' names stay as they are.
+- **A stacked compound where German would use a phrase.**
+  `Siedlungsinnenräume`, `Orbitalhandelsanfragen`,
+  `Einzelmerkmal-Beschränkungen`, `Kartengenerierungsbeute`: write
+  `Innenräume in ihren Siedlungen`, `Merkmale, die nicht allein stehen
+  dürfen`. `konfigurierbar` is correct and stiff beside `einstellbar`, which
+  also echoes `Mod-Einstellungen`.
+- **An English " - " clause break rendered as a semicolon.** The page then
+  breaks the no-new-semicolons rule the source never tested. End the
+  sentence or join with `und`.
+- **A reviewer's trap, not a tell:** `von vorderster Front aus führen` is the
+  frame `von ... aus` (from the front line), not the verb `ausführen`, and
+  vanilla's capacity names are nominalised verbs (`Sehen`, `Atmen`,
+  `Arbeiten`), so `das Sehen des Piloten` is the game's own word. Do not
+  "repair" either.

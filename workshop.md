@@ -79,3 +79,71 @@ strings: vanilla-grounded terminology (see `languages/<Language>.md` and the
 repo's own glossary), no new dashes the English source does not have, and
 machine-assisted passes are labelled as pending native review in the repo's
 `.steamworkshop/README.md`.
+
+A Workshop page is the first text a player reads in their language and the
+only text they read before subscribing, so it gets the register read of
+`process.md` like any other free prose. The rules below come from the
+2026-12-15 review of all eleven shipped pages in nine languages, prompted by a
+native German speaker's comment that one page "doesn't make sense":
+
+- **Name things as the game shows them.** A def label, setting name or quest
+  name cited on the page is copied from the mod's own target-language files,
+  and a vanilla thing from the vanilla tar. The pages had drifted from both:
+  a quest called by a different word than the settings slider that tunes it,
+  a scenario part under another name than its in-game label, `ファクション`
+  where every vanilla ja string says `派閥`. Use one word per concept within
+  a page.
+- **Never use the mod's own English initialism** (`BTG`, `UWU`) in a
+  translated page. The localized title does not introduce the letters, so
+  they read as an unknown product. Write "this mod". Other mods' names and
+  the initialisms English uses for them stay.
+- **Idioms are translated by meaning.** The same handful of English phrases
+  came out word for word in every language: "living inhabitants" (alive, in
+  seven of the nine languages), "allied standing", "not for the faint of heart", "Safe to add /
+  Not safe to remove" as a bare adjective fragment, "charging into vacuum"
+  (Spanish `lanzarse al vacío` is the idiom for a leap into the void). Each
+  `languages/<Language>.md` lists its own instances under Generated-text
+  tells.
+- **Name the antecedent.** English "it" and "them" at the start of a bullet
+  or an FAQ question ("How do I get it?", "to attack them") have nothing to
+  agree with in a gendered language. Repeat the noun.
+- **Do not overclaim.** "Cripple" is not "annihilate" and "not safe to
+  remove" is not "cannot be removed". Compatibility lines are promises.
+- **Keep the line structure of `English.txt`**: the same number of lines and
+  the same BBCode tags and URLs on each line. This makes a lost line visible
+  in a diff. Two pages had silently dropped a compatibility bullet and a
+  requirement sentence that English still carried, and the release skill's
+  diff of `English.txt` did not catch them because English had not changed
+  since. A sentence missing inside a line still needs the read.
+- **No FAQ entry about LLM or AI assistance.** Removed family-wide in
+  2026-12: it is no longer asked, and it spends bytes under the size limit.
+- **Inherited terms keep their source.** Where a mod's domain already has a
+  community language pack (the Vanilla Expanded packs in `lessons.md`), its
+  terms are reused on the page as in-game, and the row that records the term
+  names the pack. A reviewer who finds a domain term absent from the vanilla
+  tar checks the glossary and the language file for that row before touching
+  it, and flags an unsourced term instead of replacing it.
+
+## When a player says a translated page reads wrong
+
+1. **Compare the live page with the repo first.** Descriptions are pasted by
+   hand, so the live text can be several revisions behind
+   (`steamcommunity.com/sharedfiles/filedetails/?id=<id>&l=<steam language>`
+   returns the localized page; the German page that drew the complaint still
+   carried text removed from the repo a month earlier).
+2. **Read the target text alone and back-translate it** before opening
+   `English.txt`, or hand that read to a fresh subagent that sees only the
+   target file. A reader holding the English fills the gaps the player fell
+   into.
+3. **Ground every game term** against the vanilla tar and the mod's own
+   target-language strings, then fix the page and record what generalises in
+   `languages/<Language>.md`.
+4. **Check the same defects in the sibling pages and the other languages.**
+   They come from the same passes, so a defect found once is usually there
+   nine more times.
+
+Two things a rewrite cannot fix, worth saying in the reply: Steam serves the
+localized title and description to any client set to that language, which
+surprises players because few mods localize their page, and a player who
+runs the game in English does not know the official localized terms
+(`Raumfähre`, `Signalstörer`), however correct they are.

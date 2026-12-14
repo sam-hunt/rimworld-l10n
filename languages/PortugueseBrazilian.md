@@ -262,6 +262,17 @@ mod-coined, and several are independently corroborated by more than one repo.
 | intellectual (work tag) / will kill (cursor) | intelectual / irá matar | | Core Keyed `WorkTagIntellectual`, Biotech Keyed `WillKill` |
 | a damaged body part in a combat rule | `no(a) [recipient_part0_label]` | `no [recipient_part0_label]` | Core's melee pack hard-codes the masculine `no` before the part (7 lines), which misreads every feminine part; pt-BR's gender tables list no body part, so `[recipient_part0_definite]` would default masculine too, and the `(a)` hedge is vanilla's own (trait descriptions) |
 
+### Workshop page vocabulary (2026-12-15 review of the family's Workshop pages)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| persona weapon | arma persona (traits: traços de armas persona) | arma de vínculo de persona, vínculo de lâmina | Core `WeaponsMeleeBladelink.label` (armas persona), Royalty `MeleeWeapon_MonoSwordBladelink.label` |
+| deadlife dust | poeira mortal | poeira de vida morta | Biotech `DeadlifeDust.label` |
+| marine armor | armadura de fuzileiro | | Core `Apparel_PowerArmor.label` |
+| ally (relation) | aliado (`seus antigos empregadores como aliados`) | posição aliada | Core Keyed `Ally` |
+| goodwill with a faction | boa vontade com a facção | boa vontade da facção | the faction does not own the goodwill; Core `Goodwill` = Boa vontade |
+| Safe to add / not safe to remove (page compatibility lines) | Adicionar a jogos salvos existentes é seguro / Remover o mod não é seguro enquanto ... | Seguro para adicionar a ..., Seguro para remover | no vanilla key: a full clause, since the bare adjective has no subject |
+
 ## Grounded common vocabulary, VFE Pirates warcasket domain (RafaelNaymaier/Traducao-Vanilla-Expanded-PT-BR pack + Core, 2026-10-28)
 
 VFE Pirates ships English only. A community pt-BR translation exists and was
@@ -457,3 +468,22 @@ pt-BR, each found in machine output and absent from vanilla's own prose:
 - **Literal "Default: X" and English capitalisation of injected nouns.**
   Vanilla writes `Padrão: {0}.` and lowercase def labels mid-sentence; a
   Title Case set or item name mid-sentence copies the English.
+
+**What the 2026-12-15 review of the family's Workshop pages found** (see `workshop.md` for the
+rules that apply to every language):
+
+- **Idioms word for word:** `habitantes vivos` (living inhabitants: alive;
+  `cheios de vida` was meant), `uma posição aliada` (allied standing), `Não é
+  para os fracos de coração` (faint of heart), `Seguro para adicionar a ...`
+  in all ten pages.
+- **Loose pronouns:** `Como consigo?` and `Como faço para conseguir uma?`
+  (the sets are feminine except `o Suserano`, so `uma` was also the wrong
+  gender once), `ela` opening an FAQ question, `-lo` landing on the xenotype
+  instead of the person. Name the set: `Como consigo a Toxina?`.
+- **Heavy `por meio de`** where `de` or `pela` does the work (`de ônibus
+  espacial`, `pela reforma da ideologia`).
+- **Two nouns for one thing** in adjacent sentences (`inventário comercial`,
+  then `estoque comercial`).
+- **The pack verb keeps its object:** `integrar` (entomb) takes the colonist,
+  as in the pack's `Integrar em carcaça de guerra`. A reviewer rewrote it to
+  take the set and was reverted.

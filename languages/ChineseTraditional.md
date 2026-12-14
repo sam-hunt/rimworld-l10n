@@ -312,6 +312,17 @@ disagree with the persona-weapon table above are noted inline.
 | armor penetration | 護甲穿透值 | Core `ArmorPenetration` (see above); CE's `CE_DescArmorPenetration` drops the 值, and Core wins |
 | flak vest / flak jacket / frag grenade | 防彈背心 / 防彈夾克 / 手榴彈 | Core labels — verbatim; zh-Hant's frag grenade is plain 手榴彈 |
 
+## Grounded common vocabulary, Workshop pages (2026-12-15 review of the family's Workshop pages)
+
+| English | Use | Never | Why |
+|---|---|---|---|
+| DLC names | 「皇權」/「理念」/「生機」/「漫遊」, with DLC after the bracket where needed (`「漫遊」DLC`) | the English names | Core Keyed `SimulateNotOwningBiotech`, `SimulateNotOwningIdeology` and the row above. Five pages wrote them in Latin script until this review |
+| reform ideoligion | 重組理念 | 理念改革 | Core Keyed `ReformIdeoligion` |
+| sharp / blunt armor | 防禦 - 利刃 / 防禦 - 鈍擊 (prose: 利刃, 鈍擊) | 銳器, 鈍器 | Core `ArmorRating_Sharp.label`, `ArmorRating_Blunt.label` |
+| persona weapon | 羈絆武器 | 綁定武器 | Core `WeaponsMeleeBladelink.label` |
+| vacsuit | 真空服 | | Odyssey `Apparel_Vacsuit.label` |
+| paramedic / cleansweeper / agrihand | 醫療者 / 清潔者 / 務農者 | | Biotech `Mech_*.label` |
+
 ## Grounded common vocabulary, VFE Pirates warcasket domain (q847633684/Vanilla-Expanded-ZH pack + Core, 2026-10-28)
 
 VFE Pirates ships English only, and the Traditional Chinese pack could not be
@@ -530,3 +541,15 @@ review.**
 - **Mainland vocabulary.** The Taiwan register list in the style section
   (設定, 預設值, 計畫 147:3 over 計劃, 水準 26:1 over 水平, 模組, 內建) is part of the
   read: a mainland form in free prose is the same tell as a calque.
+
+**What the 2026-12-15 review of the family's Workshop pages found** (see `workshop.md` for the
+rules that apply to every language):
+
+- **Idioms word for word:** `擴展了他們的存在感` (expands their presence),
+  `新增安全` / `移除也安全` (safe to add or remove: `可安全新增`), `真正發揮作用`
+  (do real work).
+- **Overclaim:** `不可從存檔中移除` where English says only that removal is
+  not safe.
+- **Simplified vocabulary and punctuation leaking in:** `定居點` and `聚落`
+  for 據點, full-width parentheses against the ASCII rule above.
+- **Two words for one person** in one sentence (`酋長`, then `首領`).

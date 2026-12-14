@@ -6,6 +6,10 @@
 
 - Re-check the multi-word-label plural finding (landed 2026-10-28 in `lessons.md` and the fr/es/de/pt-BR/ru language files, verified on 1.7.4981) against 1.6.4871 at the next 1.6 branch switch, and drop the "recheck owed" clause from the lesson
 
+## Checker
+
+- Workshop description parity (from the 2026-12-15 page review, `workshop.md`): the checker compares a translated description with `English.txt` only by title and size. A rule that each translation has the same line count and the same BBCode tags and URLs per line would have caught the two pages that had lost a compatibility bullet, and a zh-Hans rule for ASCII straight quotes in description prose would have caught UniqueMeleeWeapons' page. Both are new warnings, so they need fixture tests and the sibling-output diff before landing
+
 ## Refresh and smoke
 
 - Per-world mod settings: `pinned_boot` (v1.8.0) runs every pinned mod on its default settings. A consumer that needs a toggled-on world exercised (ToxinWarcasket's `SpacerTier`, which rewrites def stats, costs, research and descriptions) wants a `WORLD_SETTINGS = {world: xml}` dimension beside `WORLDS` plus a second smoke boot, and the checker would then need to know which world holds which English. Build it when the first consumer asks
