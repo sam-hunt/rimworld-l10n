@@ -435,6 +435,8 @@ rules that apply to every language):
   スキャナー` is a scanner run by a compact pawn. Put the clause first:
   `ポーンが操作するコンパクトなスキャナー`.
 - **A gloss English does not have:** `経歴「船の破壊工作員」(Shipcracker)`.
-- **Open:** the family ships both `Mod 設定` and `MOD設定`, each page matching
-  its own mod's Keyed, and PersonaWeaponsUnbound's page ends sentences with
-  `。` against the ASCII practice recorded above. Settle both at the next pass.
+- **`MOD設定` for the mod settings screen.** Five pages and one Keyed string
+  wrote it solid where Core Keyed `ModSettings` is `Mod 設定` (the exception
+  recorded under Pitfalls); all aligned on `Mod 設定` on 2026-12-15.
+- **Open:** PersonaWeaponsUnbound's page ends sentences with `。` against the
+  ASCII practice recorded above. Settle it at that mod's next pass.
