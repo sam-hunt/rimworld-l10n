@@ -385,7 +385,7 @@ pending there.
   太空时代特性最低成本).
 - **PWU:** persona-weapon Δ' label prefix and grammar, persona/persona-core
   prose vocabulary, persona weapon trait stat term, freewielder trait
-  label, the bladelink-customization coinage (智能人格定制) and its native-
+  label, the bladelink-customization coinage (智能人格自定义) and its native-
   review flag, and the ShipComputerCore/persona-core specifics of the
   landmine noted above (generalized into a methodology lesson, kept
   above; the mod-specific defName mapping itself is excluded).

@@ -438,5 +438,3 @@ rules that apply to every language):
 - **`MOD設定` for the mod settings screen.** Five pages and one Keyed string
   wrote it solid where Core Keyed `ModSettings` is `Mod 設定` (the exception
   recorded under Pitfalls); all aligned on `Mod 設定` on 2026-12-15.
-- **Open:** PersonaWeaponsUnbound's page ends sentences with `。` against the
-  ASCII practice recorded above. Settle it at that mod's next pass.
