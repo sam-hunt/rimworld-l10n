@@ -26,12 +26,12 @@ else `un `, a miss defaulting Male, so a `MechWeightClassDef` label reads `un li
 `{0_gender ? un : una : unos: unas}` is not read). Joiner: Core `ToCommaListAnd` = `{0} y {1}`.
 
 **`LanguageWorker_Spanish` is decompile-verified and imposes no hidden
-authoring requirement** — no `PostProcessed` override (unlike German), no
+authoring requirement** — no `PostProcessed` override, no
 particle system (unlike Korean). It overrides only `WithIndefiniteArticle`
 (un/una/unos/unas), `WithDefiniteArticle` (el/la/los/las), `OrdinalNumber`
 (renders `N.º`) and `Pluralize` (a `plural` table lookup, which a mod's own
 `WordInfo/plural.txt` feeds too, then full rules); it
-returns names unchanged. So unlike German/Korean there is no silent
+returns names unchanged. So unlike Korean there is no silent
 string-rewrite to trip over — but also no runtime agreement help. The
 `Pluralize` rules do pluralize a multi-word label on its last word only, so
 `Pluralize(def.label)` or `{X_labelPlural}` turns "sarcófago de criptosueño
@@ -80,13 +80,12 @@ difficulty is gender, not case, and it shows up in two independent places:
   `característica`, `investigación`, `núcleo`, `tecnoplano`, `reliquia`)
   found **none** present in the tables — each would silently resolve
   masculine, which is wrong for every one of them (all grammatically
-  feminine). Net rule, same shape as German's case problem with "gender"
-  substituted for "case": **restructure so no article or agreeing
+  feminine). Net rule: **restructure so no article or agreeing
   adjective has to agree with an injected/unknown-gender value.** Leading
   with an invariant head noun works (`Personalización de {0}
   interrumpida: ...` — `Personalización` is always feminine regardless of
   what lands in `{0}`), as does dropping the article entirely (`de {0}` /
-  `requiere {0}`, the es counterpart of German's `von`-frame), or quoting
+  `requiere {0}`), or quoting
   the injected value so no surrounding word needs to inflect against it
   (`requiere calidad "{0}" o mejor`). An inflected article is only safe
   when `{0}` is hard-bound to one specific, known-gender vanilla label
@@ -102,9 +101,8 @@ difficulty is gender, not case, and it shows up in two independent places:
   idiomatic Spanish for referring to one's own equipment.
 
 - **RulePackDef name-grammar gender is solved by splitting parallel symbol
-  families, not by tagging nouns with inline markers.** Where German uses
-  inline `|M|`/`|F|`/`|N|` markers stripped per syntactic slot, Spanish
-  `NamerUniqueWeapon`-style rulepacks instead keep two parallel families —
+  families, not by tagging nouns with inline markers.** Spanish
+  `NamerUniqueWeapon`-style rulepacks keep two parallel families —
   one masculine, one feminine (e.g. `concept` vs `conceptF`) — and write one
   full rule per gender (`[X] del [concept]` / `[X] de la [conceptF]`).
   Consequences: (1) a `namerLabels`-style symbol referenced by *both*
@@ -133,8 +131,7 @@ independently across the family's generation passes):
 - **Zero dashes.** Core+DLC contain no em dashes and no en dashes (as low
   as 2–3 hits across an entire dataset, i.e. effectively unused), so an
   English `—` must be **reflowed** into a colon, comma or new sentence —
-  never converted to `–`. This is the opposite of German, which mandates
-  `–`. Keep the original dash verbatim inside any `<!-- EN: -->` comment.
+  never converted to `–`. Keep the original dash verbatim inside any `<!-- EN: -->` comment.
 - Ellipsis is ASCII `...` (`…` is effectively 0).
 - Descriptions/prose end with `.`; labels, buttons, stat fragments and
   section headers take none. Labels and research labels are lowercase
@@ -146,7 +143,7 @@ independently across the family's generation passes):
 - **`JobDef.reportString` is a subject-less gerund WITH a terminal
   period** (`construyendo un muñeco de nieve.`, `desarmando TargetA.`;
   180/196 Core entries end in `.`) — matches zh-Hans in taking a period,
-  is the opposite of ja/ko, and differs from German's third-person form.
+  is the opposite of ja/ko.
   Verbatim Core examples worth reusing for any NPC-safe job copy:
   `limpiando TargetA.` / `rescatando a TargetA.` / `tratando a TargetA.` /
   `alimentando a TargetB con TargetA.` / `hackeando TargetA.` /
@@ -156,7 +153,7 @@ independently across the family's generation passes):
   infinitive with **no article** (`fabricar fusil de asalto`);
   `description` is third-person present **with** article and a period
   (`Fabrica un fusil de asalto.`); `jobString` is a capitalized gerund
-  **with** period (`Fabricando fusil de asalto.`). Like German, and unlike
+  **with** period (`Fabricando fusil de asalto.`). Unlike
   ja/ko, es job/recipe strings take terminal periods.
 - **Units are per-unit, not one blanket rule** (counted over Core+Odyssey
   Keyed): percentages tight (`{0}%`), `x` tight (`{0}x`), but watts spaced
@@ -178,7 +175,7 @@ strings unless noted):
 | English | Use | Never | Why |
 |---|---|---|---|
 | Cancel / Reset / Confirm / Default / None / Randomize | Cancelar / Restablecer / Confirmar / Por defecto / Ninguno / Aleatorizar | | Core buttons |
-| Reset to defaults | Restablecer valores por defecto | | Core collapses harder than German here: plain `Reset` **and** `RestoreToDefaultSettings` are both `Restablecer`, and `ResetBinding` = `Restablecer teclas` is keybinding-specific only — compose the "to defaults" phrase from `Default` = `Por defecto` |
+| Reset to defaults | Restablecer valores por defecto | | Core collapses these: plain `Reset` **and** `RestoreToDefaultSettings` are both `Restablecer`, and `ResetBinding` = `Restablecer teclas` is keybinding-specific only — compose the "to defaults" phrase from `Default` = `Por defecto` |
 | quality tiers | horrible · mediocre · normal · bueno · excelente · obra maestra · legendaria | pobre, malo | Core `QualityCategory_*` |
 | trader / orbital trader | comerciante / comerciante orbital | mercader | Core, Odyssey `AsteroidLetterText` |
 | bulk / exotic goods trader | mayorista / comerciante de productos exóticos | | Core orbital `TraderKindDef`s |
@@ -204,12 +201,12 @@ strings unless noted):
 | colour labels (general rule) | lowercase, gender-invariant where possible: dorado, gris, jade | | Core + Odyssey `ColorDef`s |
 | **purple (weapon-adjacent colour)** | **púrpura** | morado | Landmine: Core's generic `ColorDef`s say `morado`, but Odyssey's own item-specific colour defs say `púrpura` — match the nearer/more specific file, not the generic one |
 | wood / plasteel / uranium / jade / steel / silver / gold | madera / **plastiacero** / uranio / jade / acero / plata / oro | plasacero, plasteel | Core labels + `stuffAdjective` — plasteel is counterintuitive, always check |
-| chemfuel | **biocombustible** | químicombustible, combustible químico | Core `Chemfuel` — counterintuitive, like German's `Sprit` |
+| chemfuel | **biocombustible** | químicombustible, combustible químico | Core `Chemfuel` — counterintuitive |
 | components / advanced components | componentes / componentes avanzados | piezas | `ComponentIndustrial`, `ComponentSpacer`. Both labels are plural, and Core's `plural.txt` maps `componentes;componentes`, so a count built from the label prints "1 componentes" (`Pluralize` returns a label unchanged under two); give a counted component its own Keyed frame (tar-checked 2026-11-22) |
 | tech levels (enum labels) | neolítico / medieval / industrial / era espacial / ultra / arqueoteca | espacial, ultratech, arquitec- | Core `TechLevel_*` — archotech = `arqueoteca`, ultratech = plain `ultra`, neither transliterates |
 | ultratech / archotech (attributive, in prose only) | ultratecnológico / arqueotecnológico | | vanilla prose attests these; the "never ultratech" ban applies to the enum labels only |
-| Structure (architect category) | estructuras | estructura | `Structure.label` is plural, exactly as in German |
-| relic / ideoligion | reliquia / **ideoligión** | ideología | Ideology `Relic`, `RelicOf`, `IdeoligionOf` — es coins the portmanteau, like Russian, unlike ja/zh/de |
+| Structure (architect category) | estructuras | estructura | `Structure.label` is plural |
+| relic / ideoligion | reliquia / **ideoligión** | ideología | Ideology `Relic`, `RelicOf`, `IdeoligionOf` — es coins the portmanteau, like Russian, unlike ja/zh |
 | techprint | tecnoplano | plano técnico, tecnoimpresión | Core `TechprintLabel` |
 | research tree | árbol de investigaciones | árbol de investigación | Core `ResearchScreen` — note the plural |
 | **disarm** | quitarle el arma a … | **desarmar** | Landmine: in vanilla es `desarmar` means *deconstruct/dismantle* (`Deconstruct.label` = desarmar estructuras). `DisarmedTime` = Desarmado is the only weapon sense; phrase the verb with `quitar` instead |
@@ -346,9 +343,8 @@ there.
   (UWU/PWU's shared investigation, UMW's own, and BTG's later
   re-verification) — high confidence, safe to treat as settled.
 - Spanish needing gender-invariant postposed adjectives for
-  `RulePackDef`-generated names (see Engine mechanics) is the same
-  underlying constraint German solves with inline `|M|`/`|F|` markers and
-  Japanese doesn't need at all — the fix is language-specific even though
+  `RulePackDef`-generated names (see Engine mechanics) is a constraint
+  Japanese doesn't have at all — the fix is language-specific even though
   the underlying problem (a noun of unknown grammatical gender) is not.
 
 - **A coined feminine charge noun needs a `WordInfo/Gender/Female.txt`

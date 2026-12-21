@@ -34,8 +34,8 @@ L10nProbe dev mod), `tools/` (release tagging and consumer pin management).
   `.claude/skills/translate/glossary/<Language>.md`.
 - Corrections replace, not stack: when a later pass disproves an earlier
   claim, the file carries only the corrected finding with its date and a
-  brief resolution note (see `languages/German.md`'s lookup correction for
-  the pattern).
+  brief resolution note (see the `chargeNoun` Gender-line correction in
+  `lessons.md` for the pattern).
 
 ## Versioning
 

@@ -826,7 +826,7 @@ class PlayerTextTest(unittest.TestCase):
         page = "Fixture\n\nA mod — with a dash.\n"
         files = self.files(keyed=[("FX_Plain", "Plain.")], extra={
             ".steamworkshop/Description/English.txt": page,
-            ".steamworkshop/Description/German.txt": page,
+            ".steamworkshop/Description/Russian.txt": page,
             ".steamworkshop/Description/Korean.txt": page})
         code, lines = self.check(files)
         self.assertEqual(code, 0)

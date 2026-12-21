@@ -8,7 +8,7 @@ An `Images/` folder beside it holds the page's gallery images, uploaded by hand.
 ## Description/ layout
 
 One file per language, named after the RimWorld language folders in
-`<version>/Languages/` (`English.txt`, `German.txt`, `ChineseSimplified.txt`, ...).
+`<version>/Languages/` (`English.txt`, `French.txt`, `ChineseSimplified.txt`, ...).
 English is the source of truth; the others are machine-assisted first passes
 pending native review. Format:
 
@@ -83,8 +83,8 @@ machine-assisted passes are labelled as pending native review in the repo's
 A Workshop page is the first text a player reads in their language and the
 only text they read before subscribing, so it gets the register read of
 `process.md` like any other free prose. The rules below come from the
-2026-12-15 review of all eleven shipped pages in nine languages, prompted by a
-native German speaker's comment that one page "doesn't make sense":
+2026-12-15 review of all eleven shipped pages in every language, prompted by a
+native speaker's comment that one page "doesn't make sense":
 
 - **Name things as the game shows them.** A def label, setting name or quest
   name cited on the page is copied from the mod's own target-language files,
@@ -99,7 +99,7 @@ native German speaker's comment that one page "doesn't make sense":
   the initialisms English uses for them stay.
 - **Idioms are translated by meaning.** The same handful of English phrases
   came out word for word in every language: "living inhabitants" (alive, in
-  seven of the nine languages), "allied standing", "not for the faint of heart", "Safe to add /
+  most of the languages), "allied standing", "not for the faint of heart", "Safe to add /
   Not safe to remove" as a bare adjective fragment, "charging into vacuum"
   (Spanish `lanzarse al vacío` is the idiom for a leap into the void). Each
   `languages/<Language>.md` lists its own instances under Generated-text
@@ -129,7 +129,7 @@ native German speaker's comment that one page "doesn't make sense":
 1. **Compare the live page with the repo first.** Descriptions are pasted by
    hand, so the live text can be several revisions behind
    (`steamcommunity.com/sharedfiles/filedetails/?id=<id>&l=<steam language>`
-   returns the localized page; the German page that drew the complaint still
+   returns the localized page; the page that drew the complaint still
    carried text removed from the repo a month earlier).
 2. **Read the target text alone and back-translate it** before opening
    `English.txt`, or hand that read to a fresh subagent that sees only the
@@ -140,10 +140,10 @@ native German speaker's comment that one page "doesn't make sense":
    `languages/<Language>.md`.
 4. **Check the same defects in the sibling pages and the other languages.**
    They come from the same passes, so a defect found once is usually there
-   nine more times.
+   several more times.
 
 Two things a rewrite cannot fix, worth saying in the reply: Steam serves the
 localized title and description to any client set to that language, which
 surprises players because few mods localize their page, and a player who
 runs the game in English does not know the official localized terms
-(`Raumfähre`, `Signalstörer`), however correct they are.
+however correct they are.

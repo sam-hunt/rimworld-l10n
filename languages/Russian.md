@@ -20,7 +20,7 @@ fallback), so `лёгкий` stays `лёгкий`. Joiner: Core `ToCommaListAnd`
 `WithIndefiniteArticle` fall through to the base (Core `Keyed/Grammar.xml`
 sets `DefiniteArticle`/`IndefiniteArticle` empty and `DefiniteForm`/
 `IndefiniteForm` to `{0}`), so `[X_definite]` is a pure passthrough and every
-contraction lesson that applies to de/es/fr/pt-BR is inapplicable here.
+contraction lesson that applies to es/fr/pt-BR is inapplicable here.
 Russian's difficulty is case and numeral agreement, and the worker exposes a
 mechanism for each.
 
@@ -62,7 +62,7 @@ mechanism for each.
   instead of reaching for `lookup`.
 - **`LanguageWorker_Russian` *does* override `TryLookUp`, and it lowercases
   the key first** — this is the behavior a `lookup` miss falls back to, and
-  it is a genuine cross-language difference: German's base `TryLookUp`
+  it is a genuine cross-language difference: the base `TryLookUp`
   returns the caller's `keyName` untouched on a miss (capitalization
   intact), so don't assume the same fallback shape applies outside Russian.
 - **`Pluralize` reads the `plural` table first, then an ending-based
@@ -120,8 +120,7 @@ Counted against the vanilla ru data (mandatory rules):
 - **`ё` is written**, not folded to `е` (паёк, всё, ещё, налёт).
 - **`reportString`s take no trailing period and are 3rd-person present
   verbs** — `убирает TargetA`, not a noun phrase and not `убирает
-  TargetA.`. This is the opposite of German, which keeps the trailing
-  period on report strings. (This refines an earlier family note that had
+  TargetA.`. (This refines an earlier family note that had
   filed "job report strings → noun phrases" as a Russian rule; that
   convention actually belongs to *inspect* strings, a different string
   type — see the vocabulary table below.)
@@ -278,7 +277,7 @@ set-specific coinages each repo lists stay pending there.
 - **A `lookup` miss does not degrade identically across languages — check
   whether the worker overrides `TryLookUp`.** The base implementation
   lowercases only its internal probe key and returns the caller's `keyName`
-  untouched on a miss (this is German's behavior). `LanguageWorker_Russian`
+  untouched on a miss. `LanguageWorker_Russian`
   *does* override `TryLookUp` and lowercases the key before the lookup, so a
   ru miss can come back lowercased. Same construct, different failure mode —
   don't generalize the fallback shape from one language to the other.
@@ -306,7 +305,7 @@ set-specific coinages each repo lists stay pending there.
   description and Workshop sentence for this on its own, separately from the
   vocabulary check; grounding catches words, not syntax.
 - Russian is one of the heavy-inflection languages (alongside Polish,
-  Turkish, Czech, German) worth decompiling `LanguageWorker_<Language>` for
+  Turkish, Czech) worth decompiling `LanguageWorker_<Language>` for
   before generating, since its authoring requirements (case/numeral
   agreement) are not otherwise obvious from reading the vanilla data alone.
 

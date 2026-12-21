@@ -102,7 +102,7 @@ applies depends on the field, not a blanket rule:
 
 **The complementary technique is to restructure so nothing has to agree with
 an injected value in the first place** — lead with an invariant head noun you
-control, the same escape German/Spanish/French all use, but with no partial
+control, the same escape Spanish and French use, but with no partial
 shortcut available here since neither gender nor contraction resolves.
 Concretely: prefer an infinitive, a bare noun phrase, or a clause with its own
 fixed subject over any participle whose subject is an injected value of
@@ -126,8 +126,7 @@ counts (comments/`<!-- EN: -->` annotations stripped before counting, since
 raw greps otherwise pick up English):
 
 - **ASCII straight double quotes**, **zero em/en dashes** (reflow an English
-  `—` into a colon, comma, or new sentence — the opposite of German, which
-  mandates `–`, and matching Spanish/French's reflow), ASCII ellipsis `...`
+  `—` into a colon, comma, or new sentence, matching Spanish/French's reflow), ASCII ellipsis `...`
   and ASCII apostrophe `'`. One corpus count (BTG, 2026-08-10): Core 1.20M
   chars carries 0 em, 0 en, 202 ASCII `"`, 1 curly pair, 1 `…`; Odyssey 209k
   carries 0 em, 2 en, 3 curly apostrophes — this is the *lowest* dash profile
@@ -150,7 +149,7 @@ raw greps otherwise pick up English):
   corpus. Imperatives take the você form (`Clique`, `Selecione`, `Escolha`,
   `Certifique-se`, `Faça`, `Ative`, `Desative`). Note this register is
   functionally informal even though *você* is grammatically third person —
-  it is neither German/Spanish's informal tu-forms nor French's formal
+  it is neither Spanish's informal tu-forms nor French's formal
   *vous*; it's simply the only register pt-BR has.
 - Descriptions/tooltips end with `.`; labels, buttons, stat fragments and
   float-menu reasons take none. Most def labels and research labels are
@@ -182,7 +181,7 @@ mod-coined, and several are independently corroborated by more than one repo.
 |---|---|---|---|
 | Cancel / Reset / Reset to defaults / Default / None / **Confirm** | Cancelar / Redefinir / Restaurar padrão(ões) / Padrão / Nenhum / **Aceitar** | Confirmar for Confirm | Core buttons — corroborated identically across all four repos. **Vanilla crosses the accept/cancel pair**: `Confirm`=`Aceitar` but the separate key `AcceptButton`=`Confirmar`, so don't "correct" one by grepping the other |
 | quality tiers | horrível · pobre · normal · bom · excelente · obra-prima · lendário | `ruim` for poor | Core `QualityCategory_*`, corroborated across all four repos. `obra-prima` (masterwork) is a noun sitting among adjectives; vanilla is itself gender-inconsistent across the seven tiers, so don't assume they all agree with one gender |
-| EMP (acronym) | **PEM** | EMP | Core/Royalty/Odyssey — pt-BR localizes the acronym (as Spanish does with PEM and French with IEM; German/ja/zh/ko all keep `EMP`) |
+| EMP (acronym) | **PEM** | EMP | Core/Royalty/Odyssey — pt-BR localizes the acronym (as Spanish does with PEM and French with IEM; ja/zh/ko all keep `EMP`) |
 | market value | **valor de mercado** (StatDef) / **Preço base** (Keyed) | | `MarketValue.label`=valor de mercado but the Keyed `MarketValue`=Preço base — pick by which sense the string stands in for, the same split Spanish and French carry |
 | traders guild / guild member(s) | Guilda dos Mercadores / Membro(s) da Guilda | Guilda Comercial | Odyssey `TradersGuild.*` |
 | trader / merchant | comerciante / mercador | | Odyssey `TradersGuild.description` uses both: "comerciantes orbitais" for the trade role, "mercadores" for the guild's people |
@@ -191,7 +190,7 @@ mod-coined, and several are independently corroborated by more than one repo.
 | gold/silver inlay (trait) | incrustação de ouro / incrustação de prata | | Odyssey `GoldInlay.label` — a noun phrase |
 | Traders will pay more/less for it. | Comerciantes pagarão mais por ela. / Comerciantes pagarão menos por ela. | | Odyssey trait descriptions — reused verbatim across all four repos |
 | leader (`leaderTitle`) | Líder | | Core/Odyssey — the neutral slot when a faction has no bespoke title |
-| goodwill / caravan / negotiator | Boa vontade / caravana / negociador | reputação | Core `Goodwill`, `Caravan.label`, `Negotiator` — pt-BR keeps the literal "boa vontade" that German/Spanish/French all reject |
+| goodwill / caravan / negotiator | Boa vontade / caravana / negociador | reputação | Core `Goodwill`, `Caravan.label`, `Negotiator` — pt-BR keeps the literal "boa vontade" that Spanish and French both reject |
 | raid / reinforcements | invasão / reforços | | Core `Raid`, `RaidEnemy.label` |
 | {0} from {1} are attacking your {2}. | {0} de {1} estão atacando seu(s) {2}. | | Every Odyssey `FactionDef` — verbatim, literal `(s)` number hedge included |
 | Quest failed: [resolvedQuestName] | A missão falhou: [resolvedQuestName] | | Core — verbatim |

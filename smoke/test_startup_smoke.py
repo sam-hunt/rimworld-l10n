@@ -435,7 +435,7 @@ class ClassifyOrigin(unittest.TestCase):
     def test_cross_ref_referenced_only_in_languages_or_l10n_stays_other(self):
         configure()
         self.repo({
-            "Languages/German/DefInjected/ThingDef/A.xml": self.PATCH,
+            "Languages/Korean/DefInjected/ThingDef/A.xml": self.PATCH,
             "1.6/Languages/French/Keyed/K.xml": self.PATCH,
             "l10n/probe/Dump.xml": self.PATCH,
             ".git/x.xml": self.PATCH,
