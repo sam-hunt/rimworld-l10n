@@ -247,6 +247,8 @@ strings unless noted):
 | on cooldown (a reloadable comp's `cooldownGerund`) | klingt gerade ab | | Vanilla's default for `CompProperties_ApparelReloadable.cooldownGerund`, which a mod's DefInjected carries whenever the probe lists it (Shipcracker Warcasket) |
 | save / saves | Speicherstand / Speicherstände | Spielstand | Core Keyed `SaveGameDataFolder` "Ordner mit Speicherständen", `AutosavesCount`; `Spielstand` has no hit in any de tar, and ten of the family's eleven Workshop pages had it (2026-12-15) |
 | mod settings | Mod-Einstellungen | | Core Keyed `ModSettings` (the main-menu button `ModOptions` is `Mod-Optionen`) |
+| hero art (a Workshop credit line) | Titelbild (`Titelbild von ...`, `Titelbild und Texturen von ...`) | Heldengrafik | Not a game term: "hero art" is the page's key image, and the word-for-word `Heldengrafik` reads as pictures of heroes. Two of the family's German pages carried it until 2026-12-21 |
+| right-click X (an instruction) | rechtsklicke auf X | rechtsklicke X (transitive) | Core Keyed and tips: `rechtsklicke auf die Styling-Station`, `Rechtsklicke auf bestimmte Schaltflächen`; always with `auf`. `selektiere einen Kolonisten` beside it is vanilla's own wording |
 | ally / allied (faction relation) | Verbündet / verbündet (`mit ... verbündet`) | "verbündeter Ruf" | Core Keyed `Ally`, `AllyLower`. Ruf is the goodwill number, so "allied standing" is rebuilt around the relation (`seid mit euren ehemaligen Arbeitgebern verbündet`) |
 | DLC / expansion | vanilla prose says Erweiterung; Workshop pages keep the players' word as a neuter compound, `das Odyssey-DLC` | die DLC | Core `Stat_Source_OfficialExpansionReport` "aus der offiziellen Erweiterung", `Anomaly.description` |
 | starting colonists | Startcharaktere | Startkolonisten | Core `ConfigurePawnsMutants.label` (Anzahl Startcharaktere) |
@@ -298,16 +300,47 @@ strings unless noted):
 
 ## Grounded common vocabulary, VFE Pirates warcasket domain (coined in Shipcracker Warcasket's 2026-09-26 pass, extended by Toxin Warcasket's 2026-10-13 and 2026-10-22 passes; 2026-10-28)
 
-VFE Pirates ships English only, and no community German translation could be
-grounded against: a Workshop pack "Vanilla Factions Expanded - Pirates
-Deutsch" (id 2810180496) exists, but its page shows none of its terms and its
-files were not available, so every VFEP term here is a family coinage pending
-native review. If that pack's files turn up, re-ground these rows against them
-and prefer its renderings. Every warcasket set in the family (Shipcracker,
-Toxin, Medic, Overlord) renders these terms alike so the sets read as one
+VFE Pirates ships English only, and every VFEP term here is a family coinage
+pending native review. Every warcasket set in the family (Shipcracker, Toxin,
+Medic, Overlord, Hemophage) renders these terms alike so the sets read as one
 family in-game; a change is made here first and each set's shipped files
 follow at its next pass. A set's own name, its Workshop title and its own
 coinages stay in that repo's glossary.
+
+**One community German pack exists and the family has not adopted it**
+(read 2026-12-21 from a local subscription during Unique Melee Weapons'
+Workshop page review): "Vanilla Factions Expanded - Pirates - Deutsch" by
+Erdnussbrot, Workshop id 3295203638, `supportedVersions` 1.3 to 1.5 with no
+1.6 load folder; whether it loads on 1.6 or 1.7 is unverified. It is
+Workshop-only, so read it from
+`steamapps/workshop/content/294100/3295203638/1.5/Languages/German/` after
+subscribing. This supersedes the earlier note about a pack with id
+2810180496, whose files were never available. The pack's renderings:
+
+- warcasket = **Kriegsläufer** (m.), used for every label, the trait, the
+  research projects and the prose; no coffin word anywhere.
+- label pattern `<Set>-Kriegsläufer`, `<Set>-Kriegsläufer-Schultern`,
+  `Kriegsläufer-<Set>-Helm`; foundry `Kriegsläuferplattform`; research
+  `Spacer-Kriegsläufer`, `Spezialisierte Kriegsläufer`, `Kriegsläuferwaffen`.
+- weapons `Kriegsläufer-Breitschwert`, `Kriegsläufer-Schwerkrafthammer`,
+  `Kriegsläufer-Pumpgun` (slugthrower), `Kriegsläufer-Ladungslanze` (vanilla's
+  charge lance is `Impulslanze`).
+- set names: `Belagerungsbrecher`, `Wächter` and `Sarkophag` agree with the
+  family's; Aerial, Barrage, Hazard, Brute and Controller stay English.
+- its own slips, not to be copied: `Kataphrag` (Royalty has `Kataphrakt`),
+  the siegebreaker shoulders labelled as the Barrage set, a stray genitive in
+  `Kriegsläufer-Controller-Helms`, three untranslated `Warcaskets` in
+  descriptions and one short description left wholly in English.
+
+Why Kriegsläufer was not taken over (the reviewer's assessment, 2026-12-21):
+Core's `AncientWarwalker*` ruins are **Kampfläufer** in vanilla de
+(`antiker Kampfläufer-Torso`), so Kriegsläufer sits one prefix from a vanilla
+term that English keeps distinct from a warcasket, and it drops the sealed-in
+sense (the pack's own trait text reads "ist in einem Kriegsläufer begraben").
+Sam's decision the same day: keep the family's `Kriegssarg` rows for now so
+this mod stays consistent with the shipped sets. Still open for a native
+ruling: Kriegssarg, the pack's Kriegsläufer, or the untranslated `Warcasket`
+that the French native review chose because VFEP's own labels are English.
 
 | English | Use | Why |
 |---|---|---|
@@ -330,8 +363,8 @@ coinages stay in that repo's glossary.
 
 Pending native review for the whole family: Kriegssarg, Kriegssarg-Gießerei,
 einsargen, Schulterpanzer, the coined set names and the two research labels
-(all may differ from the community pack). The set-specific coinages each repo
-lists stay pending there.
+(the community pack above differs on every one except three set names). The
+set-specific coinages each repo lists stay pending there.
 
 ## Pitfalls and lessons
 

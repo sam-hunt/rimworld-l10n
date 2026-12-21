@@ -365,7 +365,9 @@ the originating passes.
   (the Pirates files sit under a `Tribal_Translate/` folder), pt-BR
   `RafaelNaymaier/Traducao-Vanilla-Expanded-PT-BR`
   (`Languages/PortugueseBrazilian/DefInjected/{ThingDef,ResearchProjectDef}/VFE_Pirates_*.xml`).
-  German and French have none. Fetch only the two warcasket files with
+  German and French have none on GitHub (German has a Workshop-only pack,
+  id 3295203638, which the family has not adopted: `languages/German.md`).
+  Fetch only the two warcasket files with
   `gh api repos/<owner>/<repo>/contents/<path> --jq .content | base64 -d`
   into a scratch directory outside the repo and grep them. The pack's text
   wins for VFEP's own set names and the shared 7th-generation paragraph, so
