@@ -199,6 +199,12 @@ WORKSHOP_TITLE_KEY = None
 WORKSHOP_DESC_BYTE_LIMIT = 8000
 WORKSHOP_DESC_BYTE_MARGIN = 200
 
+# Shipped languages that get no Workshop page (workshop.md): the coverage
+# check does not ask for their description file, and one that appears is
+# flagged so a translation pass does not grow the page back. Not a shim
+# setting: it is the family's publishing policy, the same for every repo.
+WORKSHOP_PAGELESS_LANGUAGES = {"German"}
+
 # The consuming repo's root. Shims set this from their own file location
 # (Path(__file__).resolve().parent.parent), which keeps the historical
 # behavior of working from any cwd; left None, --root falls back to the
@@ -1405,7 +1411,8 @@ def check_workshop(root, languages, english_keyed, report):
     #     since the Keyed parity check already reports that)
     #   - coverage: every shipped language has a description file (warning —
     #     Steam pastes are manual, so a missing file is backlog, not
-    #     breakage, and CI's non-strict release gate must not fail on it)
+    #     breakage, and CI's non-strict release gate must not fail on it),
+    #     except WORKSHOP_PAGELESS_LANGUAGES, whose file is the warning
     #   - size: the description body must fit Steam's save limit, which is
     #     8000 UTF-8 BYTES with CRLF newlines — not characters. The Workshop
     #     edit UI only counts characters client-side, so an oversized CJK or
@@ -1420,6 +1427,10 @@ def check_workshop(root, languages, english_keyed, report):
         return
     for path in sorted(desc_dir.glob("*.txt")):
         lang = path.stem
+        if lang in WORKSHOP_PAGELESS_LANGUAGES:
+            report.warn(path, f"{lang} gets no Workshop page (see the "
+                              "toolkit's workshop.md); delete this file")
+            continue
         try:
             lines = path.read_text(encoding="utf-8").lstrip("﻿").splitlines()
         except UnicodeDecodeError:
@@ -1479,6 +1490,8 @@ def check_workshop(root, languages, english_keyed, report):
                                "Workshop title and the settings header must "
                                "change together")
     for lang in sorted(set(languages) | ({"English"} if english_keyed else set())):
+        if lang in WORKSHOP_PAGELESS_LANGUAGES:
+            continue
         if not (desc_dir / f"{lang}.txt").is_file():
             report.warn("[.steamworkshop/Description]",
                         f"shipped language {lang} has no {lang}.txt description")

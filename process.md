@@ -253,8 +253,8 @@ skeleton. So register is checked separately, on both sides of a pass:
    the target-language free prose and the tells section, flags every
    sentence a native writer would not have built, and the lead applies the
    rewrites. Rerun the checker.
-8. Update `.steamworkshop/Description/<Language>.txt` per `workshop.md`, and
-   the CONTRIBUTING.md roster row, in the same commit.
+8. Update `.steamworkshop/Description/<Language>.txt` per `workshop.md`
+   (German has none), and the CONTRIBUTING.md roster row, in the same commit.
 9. Review the diff yourself before committing. Commit message and PR text
    must state machine-assisted origin and invite native review.
 

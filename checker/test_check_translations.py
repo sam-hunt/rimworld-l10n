@@ -826,9 +826,42 @@ class PlayerTextTest(unittest.TestCase):
         page = "Fixture\n\nA mod — with a dash.\n"
         files = self.files(keyed=[("FX_Plain", "Plain.")], extra={
             ".steamworkshop/Description/English.txt": page,
-            ".steamworkshop/Description/German.txt": page,
+            ".steamworkshop/Description/Russian.txt": page,
             ".steamworkshop/Description/Korean.txt": page})
         code, lines = self.check(files)
         self.assertEqual(code, 0)
         hit = sorted(l.split("Description/")[1].split(":")[0] for l in lines)
         self.assertEqual(hit, ["English.txt", "Korean.txt"])
+
+    def test_workshop_pageless_language(self):
+        # German ships in game and has no Workshop page: no coverage warning
+        # for the missing file, and a warning for one that turns up.
+        def lang_files(lang):
+            return {
+                f"1.6/Languages/{lang}/Keyed/Fixture.xml":
+                    "\n".join(['<?xml version="1.0" encoding="utf-8"?>',
+                               "<LanguageData>", "  <!-- EN: Plain. -->",
+                               "  <FX_Plain>x</FX_Plain>",
+                               "</LanguageData>", ""]),
+                f"1.6/Languages/{lang}/DefInjected/ThingDef/Things.xml":
+                    language_file([("FX_Helmet.label", "helmet", "x"),
+                                   ("FX_Helmet.description", "A helmet.",
+                                    "y.")]),
+            }
+        page = "Fixture\n\nA mod.\n"
+        shipped = {**lang_files("German"), **lang_files("French"),
+                   ".steamworkshop/Description/English.txt": page}
+        def workshop_lines(extra):
+            fx = Fixture(self.files(keyed=[("FX_Plain", "Plain.")], extra=extra))
+            self.addCleanup(fx.close)
+            code, out = fx.run()
+            self.assertEqual(code, 0)
+            return [l for l in out.splitlines() if "steamworkshop" in l]
+        lines = workshop_lines(shipped)
+        self.assertEqual(len(lines), 1, lines)
+        self.assertIn("shipped language French has no French.txt", lines[0])
+        lines = workshop_lines({**shipped,
+                                ".steamworkshop/Description/French.txt": page,
+                                ".steamworkshop/Description/German.txt": page})
+        self.assertEqual(len(lines), 1, lines)
+        self.assertIn("German.txt: German gets no Workshop page", lines[0])

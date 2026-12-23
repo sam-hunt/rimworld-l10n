@@ -8,7 +8,7 @@ An `Images/` folder beside it holds the page's gallery images, uploaded by hand.
 ## Description/ layout
 
 One file per language, named after the RimWorld language folders in
-`<version>/Languages/` (`English.txt`, `German.txt`, `ChineseSimplified.txt`, ...).
+`<version>/Languages/` (`English.txt`, `French.txt`, `ChineseSimplified.txt`, ...).
 English is the source of truth; the others are machine-assisted first passes
 pending native review. Format:
 
@@ -17,7 +17,9 @@ pending native review. Format:
 - Rest: the BBCode description
 
 Every language present in `<version>/Languages/` should have a description file;
-check for gaps whenever a language lands.
+check for gaps whenever a language lands. German is the exception: it ships
+in game only, its players get the English page, and the checker warns about a
+`German.txt`.
 
 ## Size limit: 8000 UTF-8 bytes, not characters
 
