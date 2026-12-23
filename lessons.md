@@ -25,7 +25,7 @@ the originating passes.
   `[X_definite]`); French needs **no scaffolding at all**, because
   `LanguageWorker_French.PostProcessed` elides and fuses automatically;
   Portuguese is the worst case, where contractions are mandatory and nothing
-  supplies them at all — see the Spanish/French/PortugueseBrazilian
+  supplies them at all — see the German/Spanish/French/PortugueseBrazilian
   language files for the specifics. **French does not "double-apply", though**
   (verified 2026-08-10 by reimplementing its five regexes and running a whole
   mod's fr tree through them: zero rewrites): the regexes match only the
@@ -56,7 +56,8 @@ the originating passes.
   `LanguageWorker_Portuguese`).
 - **The possessive symbol (`[X_possessive]`/`Prohis`/`Proher`/`Proits`) has
   a different correct answer per language, so never generalize one.**
-  Korean drops it, Spanish keeps it only before a singular noun, French and Portuguese both must write the
+  Korean drops it, German keeps and inflects it inline, Spanish keeps it
+  only before a singular noun, French and Portuguese both must write the
   possessive literally, for two different underlying reasons. Check
   `Keyed/Grammar.xml`'s actual values for the target language rather than
   assuming the symbol inflects.
@@ -86,7 +87,7 @@ the originating passes.
   josa markers are invisible until you find `ReplaceJosa`. Decompile it:
   `ilspycmd "$RIMWORLD_PATH/Assembly-CSharp.dll" -t
   "Verse.LanguageWorker_<Language>"`. Languages with heavy inflection
-  (Russian, Polish, Turkish, Czech) are the ones to check first. **A
+  (Russian, Polish, Turkish, Czech, German) are the ones to check first. **A
   worker can also do work *for* you**, which is just as important to
   know — French's elides and contracts automatically, so the correct
   authoring there is to write the uncontracted form and leave it alone.
@@ -106,7 +107,7 @@ the originating passes.
   `{lookup: {0}; Case; 3}` / `{lookup: {0}; decline; N}` reach the target
   language's `TryLookUp` and its `WordInfo` tables from a plain Keyed string
   (this corrected an earlier belief that case forms were unreachable from
-  Keyed strings). What is genuinely unreachable is anything the
+  Keyed strings in German). What is genuinely unreachable is anything the
   *rulepack* resolver adds on top. A lookup miss returns the key unchanged
   rather than erroring, so the mechanism is safe to use and degrades to
   nominative — but a mod-coined label is never in the table, so
@@ -116,7 +117,7 @@ the originating passes.
   string and a `Def` (its `label`) both call the two-argument
   `WithIndefiniteArticle(str)`, which resolves gender with
   `ResolveGender(str)`, and a word in no `WordInfo/Gender` list comes back
-  **Male** (the default). The result is then the worker's: French,
+  **Male** (the default). The result is then the worker's: French, German,
   Spanish and pt-BR override `WithIndefiniteArticle` and prepend a masculine
   article to the bare label (their Keyed `IndefiniteForm` is never read);
   the other five run the base worker, which returns Keyed
@@ -131,7 +132,7 @@ the originating passes.
   `GenText.ToCommaList(useAnd: true)` joins everything but the last item with a
   hard-coded `", "` (not translatable), then calls
   `"ToCommaListAnd".Translate(head, last)`; `ToCommaListOr` is the `or` twin and
-  `NoneLower` the empty case. Core defines `ToCommaListAnd` in all eight
+  `NoneLower` the empty case. Core defines `ToCommaListAnd` in all nine
   languages (values per language file), so none falls back to English; the
   hard-coded `", "` is why Chinese and Japanese lists still carry an ASCII comma
   between three or more items.
@@ -139,7 +140,9 @@ the originating passes.
   whether the worker overrides `TryLookUp`** (decompile-verified 2026-08-10).
   The base implementation lowercases only its internal probe key and returns
   the caller's `keyName` untouched on a miss, so a mod-coined label keeps its
-  capitalization. `LanguageWorker_Russian` *does* override
+  capitalization (this is German's behaviour — it overrides only the article
+  helpers, `PostProcessed`, `OrdinalNumber`, `Pluralize` and
+  `PostProcessThingLabelForRelic`). `LanguageWorker_Russian` *does* override
   `TryLookUp` and lowercases the key before the lookup, so a ru miss can come
   back lowercased. Same construct, different failure mode.
 - **The checker compares argument placeholders, not grammar constructs,
@@ -171,12 +174,12 @@ the originating passes.
   uncompared; the game resolves both forms the same. Use them only once the
   call site is confirmed to pass the argument. A `{PAWN_gender ? … : …}`
   construct passes as a grammar construct and is the cleaner choice where
-  only agreement is needed (ru, fr and es did so).
+  only agreement is needed (de, ru, fr and es did so).
 - When an English string is reworded, refresh the EN comments in every
   language **in the same commit** — the checker reports the mismatch as
   STALE either way, but batching avoids churn.
 - **Localized acronyms are an easy miss.** es and pt-BR render EMP as PEM
-  and fr as IEM, while ja/zh/ko keep EMP — look up every acronym as a
+  and fr as IEM, while ja/zh/ko/de keep EMP — look up every acronym as a
   term in its own right rather than passing it through.
 - **Register does not transfer, and is not predictable from the language
   family.** Formality level, and the tense/aspect/punctuation conventions of
@@ -266,7 +269,10 @@ the originating passes.
   Russian `Plural.txt`/`Case.txt` resolve through the tar's case-insensitive
   lookup, which a mod's on-disk file on a case-sensitive filesystem does
   not get. Which workers read the table: English, Spanish and Russian look
-  it up before their rules; Portuguese overrides no `Pluralize`, so the base
+  it up before their rules; German delegates to the English worker (lookup,
+  else `+s`, so a coined compound like `Treibstoffeinheit` ships as
+  `Treibstoffeinheits` without a line, and Core's German `plural.txt` is
+  thin, not even `Sprung`); Portuguese overrides no `Pluralize`, so the base
   one runs (lookup, else the word *unchanged*); **French never reads the
   table** (rule-only: `-al`→`-aux`, `-au`/`-eu`→`+x`, s/x/z unchanged, else
   `+s` on the whole string), so a multi-word French noun pluralizes on its
@@ -283,12 +289,14 @@ the originating passes.
   above is unchanged on 1.7, the 1.6.4871 recheck is still owed). A mod that
   calls `Find.ActiveLanguageWorker.Pluralize(def.label)`, or uses the
   `{X_labelPlural}` Def symbol, which calls it, garbles a multi-word label
-  in three shipped languages unless that language's `WordInfo` plural table
+  in four shipped languages unless that language's `WordInfo` plural table
   lists the exact label: French appends `s`/`x` to the last word only
   ("caisson d'hypersommeil antique" becomes "...antiques"), Spanish's rule
   fallback does the same ("sarcófago de criptosueño antiguos") and keeps a
   final accent, so even a one-word `-ión` or `-sis` noun needs a
-  `plural.txt` line (`inyección;inyecciones`; Medic Warcasket 2026-11-05) and pt-BR, with no override, gets the singular
+  `plural.txt` line (`inyección;inyecciones`; Medic Warcasket 2026-11-05), German
+  delegates to the English worker ("antike Kryptoschlafkapsels"; Core's
+  `plural.txt` lacks it) and pt-BR, with no override, gets the singular
   back unchanged. Russian is fine whenever Core's `WordInfo/Plural.txt`
   lists the label (it did for `AncientCryptosleepCasket`). So pass a mod
   string the bare `def.label` and phrase every language around a singular
@@ -322,29 +330,33 @@ the originating passes.
   `InjectIntoData_BeforeImpliedDefs` has already injected the mod's own
   defs by then, so the copy carries the translated text.
 - **A coined `chargeNoun` may need a Gender line as well as a plural one.**
-  Castilian's `Stat_Thing_ReloadPerCharge_Desc` writes
-  `{CHARGENOUN_indefinite}`, whose `un`/`una` the Spanish worker picks from
-  a gender lookup. (Corrected 2026-11-22 against the 1.7.5014 tar: no
-  Castilian Keyed string uses `CHARGENOUN_gender`, and its
-  `Stat_Thing_ReloadDestroyOnEmpty_Desc` is the genderless "Este objeto
-  desaparecerá tras su último uso."; the 2026-10-13 note credited that
-  string with a gender switch.) The game
+  Vanilla's German reload tooltips switch on
+  `{CHARGENOUN_gender ? … : … : …}` (`Stat_Thing_ReloadPerCharge_Desc` and
+  `Stat_Thing_ReloadDestroyOnEmpty_Desc`), and Castilian's
+  `Stat_Thing_ReloadPerCharge_Desc` writes `{CHARGENOUN_indefinite}`, whose
+  `un`/`una` the Spanish worker picks from the same gender lookup. (Corrected
+  2026-11-22 against the 1.7.5014 tar: no Castilian Keyed string uses
+  `CHARGENOUN_gender`, and its `Stat_Thing_ReloadDestroyOnEmpty_Desc` is the
+  genderless "Este objeto desaparecerá tras su último uso."; the
+  2026-10-13 note credited that string with the switch.) The game
   resolves the gender from `WordInfo/Gender/{Male,Female,Neuter}.txt` in
   every active language directory, mods included (`LanguageWordInfo.LoadFrom`,
   lowercased lookup, masculine on a miss), and Core's tables list vanilla's
-  own nouns but never a mod's. So a feminine coined noun
+  own nouns (`giftladung`) but never a mod's. So a feminine coined noun
   ships `1.6/Languages/<Language>/WordInfo/Gender/Female.txt` and a neuter
   one `Neuter.txt` (one lowercased noun per line, no comment lines:
-  `TryLoadFromFile` registers every non-empty line verbatim). French, Portuguese, Russian, Korean,
+  `TryLoadFromFile` registers every non-empty line verbatim; Neuter maps to
+  the third option of a three-way switch, so de prints `ein Medizinkit`,
+  Medic Warcasket 2026-11-05). French, Portuguese, Russian, Korean,
   Japanese and both Chinese Keyed use only `{CHARGENOUN_plural}` (grep
   `CHARGENOUN_` over the tar's Keyed before deciding), so no file helps
   there; pt-BR's frames hard-code masculine (`um {CHARGENOUN}`), so prefer a
   masculine coinage. The checker cannot see this; the glossary row of the
-  noun names the file. (Shipcracker's `unidad de combustible` shipped
-  without it until 2026-10-13.)
+  noun names the file. (Shipcracker's `Treibstoffeinheit` and `unidad de
+  combustible` shipped without it until 2026-10-13.)
 - **Community Vanilla Expanded translation packs are fetchable from GitHub,
   which matters because VFE Pirates ships English only** (Toxin Warcasket's
-  2026-10-13 pass). Known packs with warcasket files: zh-Hans
+  nine-language pass, 2026-10-13). Known packs with warcasket files: zh-Hans
   `q847633684/Vanilla-Expanded-ZH` (1.6
   `DefInjected/VFEPirates.WarcasketDef/VFEPirates.WarcasketDef.xml`, also the
   source the zh-Hant pass converts from), ko RimWorldKorea's RMK (`Data/Vanilla
@@ -353,7 +365,9 @@ the originating passes.
   (the Pirates files sit under a `Tribal_Translate/` folder), pt-BR
   `RafaelNaymaier/Traducao-Vanilla-Expanded-PT-BR`
   (`Languages/PortugueseBrazilian/DefInjected/{ThingDef,ResearchProjectDef}/VFE_Pirates_*.xml`).
-  French has none. Fetch only the two warcasket files with
+  German and French have none on GitHub (German has a Workshop-only pack,
+  id 3295203638, which the family has not adopted: `languages/German.md`).
+  Fetch only the two warcasket files with
   `gh api repos/<owner>/<repo>/contents/<path> --jq .content | base64 -d`
   into a scratch directory outside the repo and grep them. The pack's text
   wins for VFEP's own set names and the shared 7th-generation paragraph, so
@@ -369,7 +383,7 @@ the originating passes.
   (`Data/Vanilla Expanded/Vanilla Gravship Expanded - Chapter 1 -
   3609835606/`), pt-BR `RafaelNaymaier/Traducao-Vanilla-Expanded-PT-BR`
   (`VGE_Chapter1_*.xml`), and `LordMordelon/RML` for SpanishLatin only (no
-  Castilian pack). French has none; Japanese has Workshop-only
+  Castilian pack). German and French have none; Japanese has Workshop-only
   packs per chapter ("Vanilla Gravship Expanded - Chapter 1 日本語翻訳", id
   3610061171; Chapter 2, id 3799965316); Chinese has a
   Workshop-only pack ("Vanilla Gravship Expanded_zh", id 3627299714, both
@@ -387,7 +401,7 @@ the originating passes.
 
 RulePackDef-specific lessons — which part of speech a
 `traitAdjectives`/`namerLabels`-style field needs per language, the several
-techniques for solving name-grammar gender (Spanish's
+techniques for solving name-grammar gender (German's inline markers, Spanish's
 parallel symbol families, French's rule-level constraints, Portuguese's
 literal hedge), and material-neutral trait-adjective phrasing — only apply to
 mods that ship RulePackDefs or generate names (UniqueWeaponsUnbound,
@@ -399,7 +413,8 @@ name-grammar noun for any mod that adds name generation.
 
 - **Combat Extended jargon is grounded in CE's own shipped `Languages/`, and
   that ground is patchy.** CE 16.7.4 ships Keyed sets for zh-Hans, zh-Hant,
-  fr, ko, pt-BR, ru and es, nothing for ja; fr and ko lack the unit keys
+  fr, ko, pt-BR, ru and es, nothing for ja, and a `German/Keyed/Text.xml`
+  that is a stray Achtung! file; fr and ko lack the unit keys
   `CE_MPa`/`CE_mmRHA`. A player in those languages sees CE's own info card
   in English for the units, so a mod's MPa text matches the card by using
   the Latin SI symbol everywhere except zh-Hant (兆帕 / 毫米均質裝甲) and ru
@@ -440,7 +455,16 @@ name-grammar noun for any mod that adds name generation.
   `recipient_part_count`, `recipient_part_destroyed_count` and
   `recipient_part_damaged_count`. The vanilla packs build on them
   differently: es and fr write `[recipient_part0_definite]` in their lines,
-  and pt-BR hard-codes `no [recipient_part0_label]`.
+  de reaches it only through helper rules (`recipient_part0_article_acc`,
+  `recipient_part0_possessive_acc`) defined in its `Combat_MeleeIncludes`
+  pack, and pt-BR hard-codes `no [recipient_part0_label]`. A translation
+  cannot add an include to a mod's RulePackDef, so a German translation
+  whose pack does not already include `Combat_MeleeIncludes` copies those
+  helper lines into the mod's own pack. The `X_nameDefNom`/`Gen`/`Dat`/`Acc`
+  rules for INITIATOR, RECIPIENT and SUBJECT need no copying: German defines
+  them in `GlobalUtility.rulePack.rulesStrings` (`RulePacks_Global.xml`), and
+  `GrammarResolver.Resolve` adds `RulePackDefOf.GlobalUtility.RulesPlusIncludes`
+  to every request, so any rule pack has them.
 - **A string that prints "N label" through `Pluralize(label, count)` has to
   guard the count in French and fill table gaps elsewhere**
   (decompile-verified 2026-11-22 on 1.7.5014, tar-checked the same day;
@@ -451,7 +475,8 @@ name-grammar noun for any mod that adds name generation.
   `Pluralize("composant", 1)` returns "composants"; a mod passes the bare
   label below two itself. From two up, vanilla's own component shows the
   table gaps: Castilian Core labels `ComponentIndustrial` with the plural
-  `componentes` (so "1 componentes" even with the guard), pt-BR ships no plural
+  `componentes` (so "1 componentes" even with the guard), German Core's
+  `plural.txt` has no `Bauteil` line ("5 Bauteils"), pt-BR ships no plural
   table at all ("5 componente"), and Russian prints the nominative plural
   from five up ("5 компоненты") because Core's `Case.txt` has no row for the
   plural form. The per-language files carry each fix.
@@ -472,16 +497,16 @@ name-grammar noun for any mod that adds name generation.
   English key with `{PAWN_objective}` needs that token in every translation,
   yet Biotech's `WarningPawnWillDieFromBloodfeeding` ("... will kill
   {PAWN_objective}.") uses it only in es, ko and both Chinese: fr writes
-  `{PAWN_gender ? le : la : le/la}`, pt-BR and ja `{PAWN_pronoun}` and ru
-  `{PAWN_possessive}`. Core `Keyed/Grammar.xml`'s
+  `{PAWN_gender ? le : la : le/la}`, pt-BR and ja `{PAWN_pronoun}`, ru
+  `{PAWN_possessive}` and de no pronoun. Core `Keyed/Grammar.xml`'s
   `ProhimObj`/`ProherObj`/`ProitObj` decide how to phrase around it: fr
   `lui`/`elle`/`ce/cette`, stressed forms that fit after a preposition
   (`sera fatal pour {PAWN_objective}`), though a genderless pawn reads
   `ce/cette`; pt-BR `dele`/`dela`/`ele(a)`, after a noun (`a morte
   {PAWN_objective}`), where a genderless pawn reads `ele(a)`; ru
   `ему`/`ей`/`ему`, a dative (`будет стоить {PAWN_objective} жизни`); ja
-  `彼を`/`彼女を`/`この人物を`, which carry their を (`{PAWN_objective}殺す`).
-  Phrase around the token when it
+  `彼を`/`彼女を`/`この人物を`, which carry their を (`{PAWN_objective}殺す`);
+  de `ihn`/`sie`/`es`, a plain accusative. Phrase around the token when it
   is the key's only placeholder for that argument. Since 2026-11-25
   (Xenogerm Trader Stock) the checker lets a translation drop a sub-symbol
   while another placeholder of the same argument remains, which is how fr
@@ -489,11 +514,11 @@ name-grammar noun for any mod that adds name generation.
   English has `{PAWN_possessive}`. Swapping in a sub-symbol the English
   lacks is still an error.
 - **No vanilla language has a player-facing word for "threat points"**
-  (tar-checked 2026-11-22 in all eight). The one def that names them,
+  (tar-checked 2026-11-22 in all nine). The one def that names them,
   `HistoryAutoRecorderDef` `ThreatPoints`, carries the English joke label
   "fun points /10" and sits in the history tab's dev-mode-only `Debug`
   group, and the translations render the joke faithfully (zh-Hans
-  乐趣点数/10, ja 娯楽ポイント /10, pt-BR pontos de
+  乐趣点数/10, ja 娯楽ポイント /10, de Spaß-Punkte / 10, pt-BR pontos de
   diversão /10; French has no line). No English or translated Keyed string
   says "threat points", so a mod that shows the storyteller's points (a
   quest floor, a settings slider) coins its own term per language rather

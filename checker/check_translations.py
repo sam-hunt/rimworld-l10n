@@ -217,7 +217,8 @@ def norm(text):
 # {replace: ...} and {lookup: ...} are the grammar system's post-resolution
 # text-rewrite constructs, and like the ?-constructs above they are
 # language-side: inflecting languages introduce them where uninflected
-# English has none (Core es contracts "de el" to "del"; Core ships
+# English has none (Core de writes "{replace: [weapon_noun]; \"|M|\"-\"Der \";
+# ...}" for gender articles, Core es contracts "de el" to "del"; Core ships
 # 600+ of each across its translated languages, zero in English). They
 # consume no caller argument — their inputs are bracketed rule symbols — so
 # they are excluded from the argument comparison the same way.
@@ -1312,8 +1313,8 @@ PAREN_ASIDE_MIN_WORDS = 3   # "(requires restart)", "(held by {3})" are labels, 
 # source does not have must not appear in a translation"). Measured over the
 # 1.7 Core tars on 2026-11-05, dashes per 100k characters of text values:
 # Spanish 0.0, PortugueseBrazilian 0.0, Korean 0.0; French 0.7 and Japanese
-# 3.4 (mirror-only, excluded); ChineseTraditional 9.8, Russian 28.9,
-# ChineseSimplified 38.9 (native punctuation: the language file's
+# 3.4 (mirror-only, excluded); German 10.9, ChineseTraditional 9.8, Russian
+# 28.9, ChineseSimplified 38.9 (native punctuation: the language file's
 # register read is the gate there, not a count).
 DASH_FREE_LANGUAGES = {"Spanish", "PortugueseBrazilian", "Korean"}
 

@@ -31,7 +31,7 @@ particles. Nothing rewrites these strings, so what is authored is what ships
 — and equally, nothing will rescue a malformed one.
 
 Japanese also needs no gender, number or case agreement, so every hazard that
-organizes the Spanish/French/Brazilian-Portuguese sections of the
+organizes the German/Spanish/French/Brazilian-Portuguese sections of the
 broader skill (grammatical agreement with an unknown injected noun, mandatory
 contractions nothing supplies) simply does not arise for Japanese: a sentence
 with an injected symbol can generally keep its English-like shape with the
@@ -101,7 +101,7 @@ counts below are the tree-wide confirmation.
 - **`reportString`s (and other job-report text) carry NO trailing period**
   where the English has one, and take the progressive 〜中 / 〜している form,
   with no subject stated. This matches Russian and Korean, and is the
-  *opposite* of Spanish/French/Brazilian-Portuguese, which all keep
+  *opposite* of German/Spanish/French/Brazilian-Portuguese, which all keep
   the period. `TargetA`/`TargetB` symbols stay bare, unquoted.
 - **`traitAdjectives`-style attributive slots must be ATTRIBUTIVE forms that
   read as a prefix on an unknown noun** — vanilla examples end in の (金の,
@@ -109,7 +109,7 @@ counts below are the tree-wide confirmation.
   namer or rule pack that concatenates such a slot directly against a noun
   with no space will read broken if given a bare noun instead. Because
   Japanese needs no gender/number/case agreement, the noun's identity never
-  constrains which attributive form is legal — unlike Spanish,
+  constrains which attributive form is legal — unlike German, Spanish,
   French or Brazilian Portuguese, where the same slot must agree with an
   unknown noun's gender.
 - **`stuffProps.stuffAdjective` is a `〜製` suffix** (鉄製, プラスチール製,

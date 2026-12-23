@@ -117,8 +117,8 @@ becomes "...antiques"; decompile-verified 2026-10-18 on 1.7.4981), so phrase
 the string around the singular label ("aucun exemplaire inexploré de
 {0}"). `OrdinalNumber` gives `1er`, `2e`. There is **no
 `TryLookUp` override**, and French ships only `WordInfo/Gender` data — no
-`decline.txt`/`Case.txt` — so the `{lookup: …}` function that
-Russian relies on has nothing to read here and is simply unusable.
+`decline.txt`/`Case.txt` — so the `{lookup: …}` function that German and
+Russian rely on has nothing to read here and is simply unusable.
 
 **Gender for an injected/mod-coined noun is still a coin flip, because the
 `WordInfo/Gender` table is sparse and `ResolveGender` defaults to Male when a
@@ -132,8 +132,8 @@ Male; `jambe`, `main`, `tête` Female; the sided body labels such as
 `[recipient_part0_definite]` in a combat rule gets the right article for a
 vanilla part; one slip is `orteil`, listed Female. So `[X_definite]`/an
 article-agreement on any noun not already in that vanilla table
-defaults silently to masculine. The reliable fix is the same one Spanish
-needs: restructure so a controlled, invariant head noun carries the
+defaults silently to masculine. The reliable fix is the same one Spanish and
+German need: restructure so a controlled, invariant head noun carries the
 grammar instead of the unknown injected one.
 
 **`[X_possessive]` is structurally wrong in French, and vanilla's own data
@@ -148,14 +148,15 @@ comments, 24 in actual shipped values, and all 24 of those are broken**
 son"). Core's own combat packs write the possessive literally instead
 (`[deflecting] son armure`) — do the same rather than using the symbol at
 all. (For comparison across the family: Korean drops the symbol entirely,
-Spanish keeps it only before a singular noun —
-French is the third, distinct answer of replacing it with a literal
+German keeps and inflects it, Spanish keeps it only before a singular noun —
+French is the fourth, distinct answer of replacing it with a literal
 possessive agreeing with the possessed noun.)
 
 ## RulePackDef gender: rule-level constraints
 
 **French solves rulepack gender with rule-level constraints — one rule per
-agreement class, letting the resolver pick — distinct from Spanish's parallel symbol families.** (Upstreamed
+agreement class, letting the resolver pick — distinct from German's inline
+`|M|`/`|F|` noun markers and Spanish's parallel symbol families.** (Upstreamed
 from UMW's 2026-07-29 pass; examples and counts re-verified against the 1.6
 tar and the constraint claim decompile-verified 2026-08-18.) Core fr uses it
 heavily: 271 gendered constraints tree-wide (116 `gender==Female`, 63
@@ -194,7 +195,7 @@ the careful pattern, guarding every gendered rule with
 - **Formality is `vous`, decisively, across every sample taken** — BTG's
   Core+DLC Keyed count is 564 `vous` against **zero** `tu`/`Tu`; PWU's
   independent Core Keyed count agrees (262 `vous` / 171 `votre|vos` vs 3 `tu`
-  and 0 `ton|ta|tes`). This is the opposite of Spanish, which is
+  and 0 `ton|ta|tes`). This is the opposite of German and Spanish, both
   informal. Imperatives are the vous form (`Explorez`, `Faites attention`,
   `Sélectionnez`, `Choisissez`). **`ThoughtDef` stage descriptions are a
   register exception**: first-person present and informal (`Je suis à la
@@ -258,7 +259,7 @@ the careful pattern, guarding every gendered rule with
   forge, usinage, fabrication avancée).
 - **`JobDef.reportString`s are third-person present indicative and KEEP the
   trailing period** (`nettoie TargetA.`, `construit un bonhomme de neige.`) —
-  same register as Spanish, unlike Japanese/Korean which drop it.
+  same register as German and Spanish, unlike Japanese/Korean which drop it.
 - **Gender hedging inside a string uses inline word-splitting**, the French
   idiom for a genderable subject: `{0} a été taillad{PAWN_gender ? é : ée :
   é(e)} à mort.`, `{PAWN_gender ? un : une : un(e)}`. Both arities occur — the
@@ -268,7 +269,7 @@ the careful pattern, guarding every gendered rule with
   `Perforé(e)`.
 - **`labelNoun`-style constructions carry the indefinite article baked in**
   (`une taillade`, `un coup de lame`, `une brûlure`) — a shape French shares
-  with Spanish, and that Japanese/Korean/Chinese lack.
+  with German and Spanish, and that Japanese/Korean/Chinese lack.
 - **The Keyed-vs-DefInjected sampling-bias lesson, as it applies to fr:** two
   of this family's own style rules were found inverted because they had been
   derived from Core+DLC `Keyed/` alone. French *does* use `—` (13 tree-wide,
@@ -457,7 +458,7 @@ next pass.
   an unknown or mod-coined noun.
 - **There is no `{lookup: …}` support in French** (no `decline.txt`, no
   `Case.txt`, no `TryLookUp` override) — the declension technique used for
-  Russian simply has nothing to read here.
+  German/Russian simply has nothing to read here.
 - **A gendered rulepack family that misses a gender value falls back to
   English for the whole string** — always cover `gender==None` (mechanoids)
   or use `!=Female`; Core fr's own `collapsed` family ships this bug (see the
